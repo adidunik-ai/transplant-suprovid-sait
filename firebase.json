@@ -6,7 +6,9 @@
       ".firebaserc",
       "README.md",
       ".nojekyll",
+      ".git/**",
       "**/.*",
+      "**/.*/**",
       "**/node_modules/**"
     ],
     "headers": [
