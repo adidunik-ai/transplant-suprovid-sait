@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Трансплант-Супровід — Щоденник після трансплантації нирки</title>
+<!-- Поки домен не під'єднано і власник не сказав «запускаємо» — заборона індексації (ТЗ 23.11, 2.4) -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Безкоштовний щоденник на телефоні для людей після трансплантації нирки: нагадування про прийом ліків, запаси таблеток, аналізи й показники, звіт для лікаря. Без реклами.">
+<meta name="theme-color" content="#014CB4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Прев'ю посилання (Viber, Telegram, Facebook). Адреса картинки мусить бути повною — бере її основна копія -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="Трансплант-Супровід">
+<meta property="og:title" content="Трансплант-Супровід — Щоденник після трансплантації нирки">
+<meta property="og:description" content="Безкоштовний щоденник на телефоні для людей після трансплантації нирки: нагадування про прийом ліків, запаси таблеток, аналізи й показники, звіт для лікаря. Без реклами.">
+<meta property="og:image" content="https://transplant-suprovid.web.app/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Трансплант-Супровід — Щоденник після трансплантації нирки">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Зразок чи справжній сайт. На опублікованих адресах панель «Ноутбук / Телефон» і рамка не з'являються ніколи;
+   деінде (живий зразок на claude.ai, файл на комп'ютері) — це зразок для показу. */
+(function(){var h=location.hostname;if(!/(^|\.)(web\.app|firebaseapp\.com|github\.io|kidney-diary\.com\.ua)$/.test(h))document.documentElement.classList.add('zrazok');})();
+</script>
+<style>
+/* Шрифти лежать на самому сайті (рішення 20.11): кирилиця й латиниця, змінна товщина — один файл на всі товщини */
+@font-face{font-family:Onest;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/onest-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/onest-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Geologica;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geologica-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geologica-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#C9D3D6;font-family:Onest,sans-serif;color:#0A2E6E;display:flex;flex-direction:column}
+
+/* ===== Панель емулятора ===== */
+.emu{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px 18px;background:#0A2E6E;color:#E6EEF0;font-size:15px}
+.emu b{font-weight:800}
+.emu .sw{display:flex;background:#24508F;border-radius:12px;padding:3px}
+.emu .sw button{border:0;background:transparent;color:#E6EEF0;font:700 15px Onest,sans-serif;padding:8px 18px;border-radius:9px;cursor:pointer;min-height:40px}
+.emu .sw button[aria-pressed="true"]{background:#FFFFFF;color:#0A2E6E}
+.emu .hint{color:#B9C6CC}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:stretch;padding:18px}
+.frame{display:flex;flex-direction:column;background:#FFFFFF;overflow:hidden}
+.mode-laptop .frame{width:100%;max-width:1440px;border-radius:12px;box-shadow:0 10px 40px rgba(20,35,45,.25)}
+.bar{flex:none;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#EEF1F2;border-bottom:1px solid #D5DCDF}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:#D0D6D9;display:block}
+.url{flex:1;max-width:560px;background:#FFFFFF;border:1px solid #D5DCDF;border-radius:8px;padding:6px 12px;font-size:14px;color:#4B5D6D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mode-phone .stage{align-items:center}
+.mode-phone .frame{width:390px;height:min(820px,100%);border-radius:44px;border:12px solid #0A2E6E;box-shadow:0 14px 50px rgba(20,35,45,.35)}
+.mode-phone .bar{padding:8px 12px}.mode-phone .dots{display:none}.mode-phone .url{font-size:13px;text-align:center}
+/* на справжньому вузькому екрані — сайт на весь екран, без рамки й панелі зразка */
+@media (max-width: 700px){
+  html,body{height:auto}
+  body{display:block}
+  .emu,.bar{display:none}
+  .stage,.mode-phone .stage{display:block;padding:0}
+  .frame,.mode-laptop .frame,.mode-phone .frame{display:block;width:100%;max-width:none;height:auto;border:0;border-radius:0;box-shadow:none;overflow:visible}
+  .stage .scroll{overflow:visible;height:auto}
+}
+.scroll{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth}
+/* опублікований сайт (не зразок): без панелі й рамки, на весь екран; вигляд залежить лише від ширини вікна */
+html:not(.zrazok),html:not(.zrazok) body{height:auto}
+html:not(.zrazok) body{display:block;background:#FFF8F0}
+html:not(.zrazok) .emu,html:not(.zrazok) .bar{display:none}
+html:not(.zrazok) .stage{display:block;padding:0}
+html:not(.zrazok) .frame{display:block;width:100%;max-width:none;height:auto;border:0;border-radius:0;box-shadow:none;overflow:visible}
+html:not(.zrazok) .scroll{overflow:visible;height:auto}
+/* «Конфіденційність» до перегляду юристом: лише позначка «В розробці» */
+.v-rozrobtsi{border-left:6px solid #F2B84B}
+.v-rozrobtsi-mitka{align-self:flex-start;font:700 14px/1 Onest,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7A4B00;background:#FFF3D1;border-radius:999px;padding:9px 14px}
+/* пропуски, які заповняться лише з першим публічним випуском (версія, дата, мінімальний Android, контрольна сума, «що нового») */
+.do-vypusku{display:none!important}
+
+/* ===== Сайт: теплі кольори =====
+   основний синій — колір логотипу Щоденника #014CB4
+   тло — теплий кремовий; плашки — небо, м'ята, персик, сонце */
+.site{
+  --ink:#0A2E6E; --ink2:#2B4C86; --brand:#014CB4; --brand-d:#003A8C;
+  --cream:#FFF8F0; --sky:#E6F0FF; --mint:#E0F4EA; --mint-ink:#1E6B47; --peach:#FFEADB; --sun:#FFD166; --sun-soft:#FFF3D1;
+  --sos:#B23A1E; --sos-soft:#FFF0EA; --line:#F0E4D6;
+  container-type:inline-size;background:var(--cream);color:var(--ink);font-family:Onest,sans-serif;font-weight:500;font-size:19px;line-height:1.6;min-height:100%}
+.site a{color:var(--brand)}.site a:hover{color:var(--brand-d)}
+.wrap{max-width:1160px;margin:0 auto;padding-left:28px;padding-right:28px}
+h1,h2,h3{font-family:Onest,sans-serif;font-weight:800;margin:0;letter-spacing:-.025em;color:var(--ink)}
+.hand{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font:700 14px/1 Onest,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);background:#FFFFFF;border-radius:999px;padding:9px 16px 9px 12px;box-shadow:0 2px 10px rgba(10,46,110,.07)}
+.hand::before{content:"";width:8px;height:8px;border-radius:50%;background:#12876B;box-shadow:0 0 0 4px #DDF3E8}
+.muted{color:var(--ink2)}.small{font-size:16px;color:var(--ink2)}
+.col{display:flex;flex-direction:column}
+.nw{white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+
+/* шапка */
+.hdr{background:rgba(255,248,240,.92);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+.hdr .wrap{padding-top:12px;padding-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)!important}
+.logo-mark{width:52px;height:52px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 4px #FFFFFF,0 0 0 6px var(--sky)}
+.logo-name{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.1}
+.logo-name b{font:800 21px/1.1 Onest,sans-serif;color:var(--brand);letter-spacing:-.01em}
+.logo-name span{font-size:14px;color:var(--ink2);font-weight:600;margin-top:3px}
+/* «Щоденник ⇄ Кабінет лікаря» — дві частини системи, пов'язані між собою */
+.pair{display:flex;align-items:center;gap:8px;margin-top:4px;font:800 15.5px/1.2 Onest,sans-serif;letter-spacing:.01em;white-space:nowrap}
+.pair .pp{color:#A84A06}
+.pair .pd{color:#0E7259}
+.pair .arr{flex:none;display:block;color:#014CB4}
+.ftr .pair .pp{color:#FFC98F}.ftr .pair .pd{color:#9BE3C2}.ftr .pair .arr{color:#FFD166}
+/* міст між картками «Я пацієнт» і «Я лікар» */
+.doors{display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);align-items:stretch}
+.bridge{display:flex;align-items:center;justify-content:center}
+.bridge-in{width:84px;height:84px;border-radius:50%;background:#FFFFFF;box-shadow:0 8px 24px rgba(10,46,110,.12),0 0 0 6px var(--cream);display:flex;align-items:center;justify-content:center;color:#014CB4}
+
+.nav{display:flex;flex-wrap:wrap;gap:2px 2px}
+.nav a{color:var(--ink);text-decoration:none;font:700 16px/1 Onest,sans-serif;padding:11px 12px;border-radius:999px;display:inline-block;white-space:nowrap}
+.nav a:hover{background:var(--sky);color:var(--brand)}
+.nav a.cur{background:var(--brand);color:#FFFFFF}
+.menu-btn{display:none;cursor:pointer}
+.nav .ni,.nav .nch,.nav-extra{display:none}
+.menu-btn .mb-close{display:none}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:999px;font:800 19px/1.2 Onest,sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .12s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-main{background:var(--brand);color:#FFFFFF!important;box-shadow:0 6px 16px rgba(1,76,180,.25)}.btn-main:hover{background:var(--brand-d)}
+.btn-sec{background:#FFFFFF;color:var(--brand)!important;border:2.5px solid var(--brand)}.btn-sec:hover{background:var(--sky)}
+.site :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+
+.card{background:#FFFFFF;border-radius:28px;box-shadow:0 8px 28px rgba(29,42,68,.07)}
+
+/* головна: верхній блок */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky) 0%,var(--cream) 100%)}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:30px 48px;padding-top:56px;padding-bottom:80px}
+.hero-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.hero h1{font-size:54px;line-height:1.1}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero-art{flex:1 1 300px;display:flex;justify-content:center;margin-top:4px}
+/* вступні абзаци — легші й компактніші за заголовки, в одному стилі по всьому сайту */
+.lead{margin:0;max-width:620px;font:500 19px/1.6 Onest,sans-serif;letter-spacing:-.005em;color:var(--ink2)}
+.lead b{font-weight:700;color:var(--ink)}
+/* «Безкоштовно / Без реклами / Без інтернету» — одна біла плашка з кольоровими значками */
+.perks{list-style:none;margin:4px 0 0;padding:8px;display:flex;flex-wrap:wrap;align-self:flex-start;background:#FFFFFF;border-radius:24px;box-shadow:0 12px 30px -14px rgba(10,46,110,.35),0 0 0 1px rgba(1,76,180,.07)}
+.perks li{display:flex;align-items:center;gap:12px;padding:6px 18px 6px 8px;font:800 17px/1.25 Onest,sans-serif;color:var(--ink)}
+.perks li+li{box-shadow:inset 1.5px 0 0 var(--line)}
+.pk-ic{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.pk-1{background:#DDF3E8;color:#12876B}.pk-2{background:#FFEADB;color:#B5541B}.pk-3{background:var(--sky);color:var(--brand)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px;display:block}
+
+/* «не замінює лікаря» — завжди на видному місці, вгорі кожної сторінки */
+.note{display:flex;gap:14px;align-items:flex-start;align-self:flex-start;max-width:660px;margin:4px 0 0;background:#FFFFFF;border-radius:20px;border-left:6px solid #B23A1E;padding:14px 20px 14px 16px;font:700 17px/1.5 Onest,sans-serif;color:#8E2C14;box-shadow:0 8px 22px -14px rgba(10,46,110,.35)}
+.note b{font-weight:800}
+.note-ic{flex:none;width:34px;height:34px;border-radius:50%;background:#FFE1D6;color:#B23A1E;display:flex;align-items:center;justify-content:center;margin-top:1px}
+@container (max-width: 720px){.note{align-self:stretch;font-size:16.5px}}
+
+/* банер на всю ширину */
+.banner{position:relative;overflow:hidden;background:linear-gradient(120deg,#003A8C 0%,#014CB4 42%,#1F78C0 72%,#12876B 100%);color:#FFFFFF}
+.banner::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.28),rgba(255,209,102,0) 68%);top:-230px;left:-140px;pointer-events:none}
+.banner::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(127,200,169,.30),rgba(127,200,169,0) 70%);bottom:-200px;right:-80px;pointer-events:none}
+.banner-in{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding-top:52px;padding-bottom:52px}
+.banner-text{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}
+.banner h2{color:#FFFFFF;font-size:42px;line-height:1.12}
+.banner h2 em{font-style:normal;color:#FFD166}
+.banner p{margin:0;font-size:19px;line-height:1.55;color:#E6F0FF;max-width:470px}
+.banner-art{flex:1.5 1 440px;min-width:0}
+.banner-art svg{width:100%;height:auto;display:block}
+@container (max-width: 720px){.banner h2{font-size:30px}.banner p{font-size:17px}.banner-in{padding-top:36px;padding-bottom:24px}}
+
+/* можливості Щоденника */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.feat{background:#FFFFFF;border-radius:24px;box-shadow:0 8px 28px rgba(29,42,68,.07);padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px}
+.feat-top{display:flex;align-items:center;gap:14px}
+.feat h3{font-size:21px;line-height:1.25;font-weight:800}
+.feat p{margin:0;font-size:17px;line-height:1.55;color:var(--ink2)}
+.badge{align-self:flex-start;font:800 12.5px/1 Onest,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0E7259;background:#DDF3E8;border-radius:999px;padding:7px 11px}
+
+/* тематичні пастельні розмиті фони карток */
+.feat{position:relative;overflow:hidden;isolation:isolate}
+.feat::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 90% at 100% 100%,var(--ft,#F4F7FB) 0%,rgba(255,255,255,0) 70%),#FFFFFF}
+.feat::after{content:"";position:absolute;right:-26px;bottom:-30px;width:170px;height:170px;z-index:-1;background:var(--fi) center/contain no-repeat;filter:blur(3px);opacity:.22}
+.feats .feat:nth-child(1){--ft:#FFF4D6;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23F2B84B' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='50' cy='56' r='30'/%3E%3Cpath d='M50 40v17l11 9'/%3E%3Cpath d='M20 26l12-10M80 26 68 16'/%3E%3Cpath d='M30 84l-6 8M70 84l6 8'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(2){--ft:#EAF2FF;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%236FA0EE' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='14' y='22' width='72' height='64' rx='10'/%3E%3Cpath d='M14 42h72M34 12v18M66 12v18'/%3E%3Cpath d='M30 60h10M48 60h10M66 60h4M30 74h10M48 74h10'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(3){--ft:#FFF0E6;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23F0A27A' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='10' y='40' width='46' height='22' rx='11' transform='rotate%28-25 33 51%29'/%3E%3Cpath d='M33 40v22' transform='rotate%28-25 33 51%29'/%3E%3Ccircle cx='72' cy='34' r='14'/%3E%3Cpath d='M62 34h20'/%3E%3Ccircle cx='68' cy='74' r='16'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(4){--ft:#E8F7EF;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%236CC49E' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 82V22a8 8 0 0 1 8-8h56v64H26a8 8 0 0 0-8 8z'/%3E%3Cpath d='M50 32v28M36 46h28'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(5){--ft:#FFF0E6;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23F0A27A' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='16' y='32' width='68' height='54' rx='8'/%3E%3Cpath d='M34 32V18h32v14'/%3E%3Cpath d='M50 46v26M37 59h26'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(6){--ft:#E8F7EF;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%236CC49E' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='50' cy='50' r='36'/%3E%3Cpath d='m32 51 13 13 24-28'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(7){--ft:#EAF2FF;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%236FA0EE' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M38 10h24M42 10v30L20 80a8 8 0 0 0 7 11h46a8 8 0 0 0 7-11L58 40V10'/%3E%3Cpath d='M28 66h44'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(8){--ft:#EAF2FF;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%236FA0EE' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='20' y='12' width='60' height='78' rx='8'/%3E%3Cpath d='M34 32h32M34 48h32M34 64h20'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(9){--ft:#E8F7EF;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%236CC49E' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M58 12c-16 0-30 12-30 34 0 14 7 24 14 31s10 15 22 11c14-5 20-24 20-42 0-20-10-34-26-34z'/%3E%3Cpath d='M44 42c7 0 12 5 12 12'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(10){--ft:#FFF4D6;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23F2B84B' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 14v72h72'/%3E%3Cpath d='m26 66 18-18 14 12 24-28'/%3E%3Ccircle cx='82' cy='32' r='5'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(11){--ft:#FFF0E6;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23F0A27A' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 10H26a8 8 0 0 0-8 8v64a8 8 0 0 0 8 8h48a8 8 0 0 0 8-8V32z'/%3E%3Cpath d='M60 10v22h22'/%3E%3Cpath d='M32 56h36M32 72h22'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(12){--ft:#E8F7EF;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%236CC49E' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 86C30 72 12 58 12 38a20 20 0 0 1 38-9 20 20 0 0 1 38 9c0 20-18 34-38 48z'/%3E%3Cpath d='M22 50h16l6-12 10 24 6-12h18'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(13){--ft:#EAF2FF;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%236FA0EE' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 10l34 13v26c0 20-15 36-34 40-19-4-34-20-34-40V23z'/%3E%3Cpath d='m36 50 10 10 18-20'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(14){--ft:#FFF0E6;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23F0A27A' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M62 50a26 26 0 0 1-37 23L10 78l5-14a26 26 0 1 1 47-14z'/%3E%3Cpath d='M48 78a24 24 0 0 0 26 4l14 4-4-12a24 24 0 0 0-14-34'/%3E%3C/svg%3E")}
+.feats .feat:nth-child(15){--ft:#FFF4D6;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23F2B84B' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='26' y='8' width='48' height='84' rx='10'/%3E%3Cpath d='M44 80h12'/%3E%3Cpath d='M38 44l9 9 17-18'/%3E%3C/svg%3E")}
+
+/* двері */
+.door{padding:38px;gap:16px;border-radius:32px}
+.door h2{font-size:32px}
+.door.pat{background:#FFFFFF;border-top:10px solid var(--sun)}
+.door.doc{background:#FFFFFF;border-top:10px solid #7FC8A9}
+.door-ic{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+
+/* кроки «як це працює» */
+.how{background:#FFFFFF}
+.num{flex:none;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 24px/1 Onest,sans-serif;color:var(--ink)}
+.n1{background:var(--sun)}.n2{background:#BFE6D3}.n3{background:#C9DCFF}.n4{background:#FFD3BC}
+
+.sos{background:var(--sos-soft);border:2.5px solid #E5917A;border-radius:28px;padding:28px 32px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+
+.tile{padding:28px;gap:10px;border-radius:24px}
+.tile-ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+
+.step{padding:22px 26px;display:flex;gap:18px;align-items:flex-start;border-radius:24px}
+.warn{background:var(--sun-soft);border:2.5px solid #F0B429;border-radius:24px;padding:22px 26px;display:flex;gap:16px;align-items:center}
+.tblbox{overflow-x:auto;border-radius:24px}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:18px}
+td,th{padding:16px 20px;text-align:left;vertical-align:top;border-bottom:1.5px solid var(--line)}
+th{font-weight:800;font-size:17px;background:var(--sky)}
+tr:last-child td{border-bottom:0}
+
+.ftr{background:#1F3566;color:#EAF1FF;font-size:17px}
+.ftr a{color:#FFD166!important}
+.ftr h3{color:#FFFFFF;font-size:20px}
+.ftr .copy{border-top:1px solid rgba(234,241,255,.18);padding:16px 0 20px;font-size:15px;line-height:1.6;color:#C9D6F2;text-align:center}
+.ph{color:#7A4B00;background:#FFE7A8;border-radius:8px;padding:0 6px;white-space:nowrap}
+.ftr .ph{color:#0A2E6E}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.view{display:none}.view.on{display:block}
+
+.pg-head{background:linear-gradient(180deg,var(--sky),var(--cream));}
+.pg-head .wrap{padding-top:36px;padding-bottom:30px;display:flex;flex-direction:column;gap:12px}
+
+/* вузький екран (телефон) */
+@container (max-width: 720px){
+  .wrap{padding-left:18px;padding-right:18px}
+  .site{font-size:18px}
+  .hero h1{font-size:36px}
+  .lead{font-size:17px;line-height:1.58}
+  /* на телефоні переваги — стовпчиком в одній плашці, з тонкими розділювачами */
+  .perks{align-self:stretch;flex-direction:column;padding:6px 16px}
+  .perks li{padding:12px 0;font-size:17px}
+  .perks li+li{box-shadow:inset 0 1.5px 0 var(--line)}
+  .pk-ic{width:42px;height:42px;border-radius:13px}
+  .hero .wrap{padding-top:32px;padding-bottom:64px}
+  .hero-art svg{width:220px;height:220px}
+  .door{padding:26px}.door h2{font-size:27px}
+  .door .btn,.big-btn{width:100%}
+  .sos{padding:22px}
+  /* ---- шапка на телефоні: один компактний рядок + кругла кнопка меню ---- */
+  .hdr{box-shadow:0 6px 18px -12px rgba(10,46,110,.35)}
+  .hdr .wrap{flex-wrap:nowrap;padding-top:10px;padding-bottom:10px;gap:10px}
+  .logo{gap:10px;min-width:0}
+  .logo-mark{width:44px;height:44px;box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px var(--sky)}
+  .logo-mark svg{width:29px;height:30px}
+  .logo-name{min-width:0}
+  .logo-name b{font-size:17.5px;letter-spacing:-.015em}
+  .pair{font-size:12.5px;gap:5px;margin-top:3px}
+  .pair .arr{width:20px;height:20px}
+  /* кнопка меню — об'ємна: світло згори, тінь знизу, «ґудзик», що проситься натиснути */
+  .menu-btn{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:none;width:60px;height:60px;border-radius:50%;border:0;padding:0;color:#FFFFFF;
+    background:radial-gradient(120% 90% at 30% 18%,#4B8EF0 0%,#1E64D6 38%,#014CB4 70%,#003A8C 100%);
+    box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,30,90,.45),0 0 0 3px #FFFFFF,0 0 0 5px #D6E4FA,0 10px 18px -4px rgba(1,60,150,.55),0 3px 5px rgba(1,40,110,.30);
+    transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent}
+  .menu-btn::before{content:"";position:absolute;left:14px;right:14px;top:6px;height:16px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0));pointer-events:none}
+  .menu-btn .mb-l{font:800 11px/1 Onest,sans-serif;letter-spacing:.02em;text-shadow:0 1px 1px rgba(0,30,90,.5)}
+  .menu-btn svg{filter:drop-shadow(0 1px 1px rgba(0,30,90,.45))}
+  .menu-btn:active{transform:translateY(2px) scale(.97);box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -2px 6px rgba(0,30,90,.45),0 0 0 3px #FFFFFF,0 0 0 5px #D6E4FA,0 4px 8px -2px rgba(1,60,150,.5)}
+  .menu-btn:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+  .menu-btn[aria-expanded="true"]{background:radial-gradient(120% 90% at 30% 18%,#3A5C9C 0%,#16336E 55%,#0A2E6E 100%)}
+  .menu-btn[aria-expanded="true"] .mb-open{display:none}
+  .menu-btn[aria-expanded="true"] svg.mb-close,.menu-btn[aria-expanded="true"] .mb-l.mb-close{display:block}
+  .menu-btn .mb-l.mb-close{font-size:10px}
+  @keyframes mbHint{0%{box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,30,90,.45),0 0 0 3px #FFFFFF,0 0 0 5px #D6E4FA,0 10px 18px -4px rgba(1,60,150,.55),0 0 0 0 rgba(1,76,180,.35)}70%{box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,30,90,.45),0 0 0 3px #FFFFFF,0 0 0 5px #D6E4FA,0 10px 18px -4px rgba(1,60,150,.55),0 0 0 16px rgba(1,76,180,0)}100%{box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,30,90,.45),0 0 0 3px #FFFFFF,0 0 0 5px #D6E4FA,0 10px 18px -4px rgba(1,60,150,.55),0 0 0 0 rgba(1,76,180,0)}}
+  .menu-btn.hint{animation:mbHint 1.6s ease-out 1s 2}
+  /* розкрите меню — аркуш під шапкою */
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:6px;padding:10px 16px 20px;background:var(--cream);border-bottom:2px solid var(--line);box-shadow:0 22px 34px -18px rgba(10,46,110,.35);border-radius:0 0 26px 26px}
+  .nav.open{display:flex;animation:navIn .18s ease-out}
+  .nav a{display:flex;align-items:center;gap:14px;padding:14px 16px;font-size:19px;font-weight:800;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 8px rgba(10,46,110,.06)}
+  .nav a span{flex:1}
+  .nav .ni{display:block;flex:none;color:var(--brand)}
+  .nav .nch{display:block;flex:none;color:#9DB2D6}
+  .nav a.cur{background:var(--brand);color:#FFFFFF}
+  .nav a.cur .ni,.nav a.cur .nch{color:#FFFFFF}
+  .nav-extra{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .nav-extra .nav-cta{background:var(--brand);border-radius:999px;box-shadow:0 6px 16px rgba(1,76,180,.25);font-size:19px;min-height:58px;width:100%;justify-content:center;padding:0 20px;color:#FFFFFF!important}
+  .nav-extra .nav-cta span{flex:none}
+  .nav-sos{font-size:15.5px;font-weight:700;color:#8E2C14;text-align:center}
+  .nav .nav-sos a{display:inline;padding:0;background:none;box-shadow:none;border-radius:0;font-size:inherit;color:#8E2C14!important;font-weight:800}
+  .doors{grid-template-columns:minmax(0,1fr)}
+  .bridge{height:64px}.bridge-in{width:64px;height:64px}
+  .logo-mark{width:46px;height:46px}
+  .step{padding:18px}
+  h1.pg{font-size:34px!important}
+  h2.sec{font-size:28px!important}
+}
+@keyframes navIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.menu-btn.hint{animation:none}.nav.open{animation:none}.menu-btn{transition:none}.btn{transition:none}.btn:hover{transform:none}.scroll{scroll-behavior:auto}}
+
+/* ================================================================
+   ЄДИНИЙ СТИЛЬ (19.11.2026) — як банер і картки можливостей:
+   глибокий синій з переливом у зелений, білі «скляні» картки,
+   пастельні розмиті мотиви, кремове тло. Шрифт — Onest.
+   ================================================================ */
+.site{--grad:linear-gradient(120deg,#003A8C 0%,#014CB4 42%,#1F78C0 72%,#12876B 100%);
+  --grad-deep:linear-gradient(135deg,#0A2E6E 0%,#0B3A85 55%,#0E5A7A 100%);
+  --shadow:0 10px 30px -12px rgba(10,46,110,.22),0 2px 6px rgba(10,46,110,.05);
+  --shadow-lg:0 22px 50px -20px rgba(10,46,110,.35),0 4px 10px rgba(10,46,110,.06);
+  font-feature-settings:"tnum" 0;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.03em}
+.site h2.sec{font-size:40px!important;line-height:1.12}
+
+/* ---- кнопки: об'ємні «пігулки», як кнопка меню ---- */
+.btn{min-height:56px;padding:0 28px;font-weight:800;letter-spacing:-.01em;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn-main{background:linear-gradient(180deg,#2A74E0 0%,#014CB4 55%,#003A8C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px -8px rgba(1,60,150,.6)}
+.btn-main:hover{background:linear-gradient(180deg,#2367CC 0%,#0143A0 55%,#00337A 100%)}
+.btn-sec{border:2px solid rgba(1,76,180,.35);background:#FFFFFF;box-shadow:0 6px 16px -10px rgba(10,46,110,.35)}
+.btn-sec:hover{border-color:#014CB4;background:#F4F8FF}
+
+/* ---- підпис над заголовком ---- */
+.hand{box-shadow:0 6px 18px -10px rgba(10,46,110,.35),0 0 0 1px rgba(1,76,180,.06)}
+
+/* ---- «Ліки вчасно. Лікар на зв'язку.» — кремове тло з м'якими плямами кольору ---- */
+.hero{background:radial-gradient(60% 70% at 88% 30%,rgba(255,209,102,.20),rgba(255,209,102,0) 70%),radial-gradient(50% 60% at 6% 90%,rgba(127,200,169,.18),rgba(127,200,169,0) 70%),var(--cream)}
+.hero .wrap{padding-top:64px;padding-bottom:64px}
+.hero h1{font-size:56px;line-height:1.06}
+.wave{display:none}
+.perks{box-shadow:var(--shadow)}
+.note{box-shadow:var(--shadow)}
+
+/* ---- «Я пацієнт / Я лікар» — як картки можливостей ---- */
+.door{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;box-shadow:var(--shadow-lg)}
+.door.pat,.door.doc{border-top:0;background:#FFFFFF}
+.door::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(110% 80% at 100% 0%,var(--dt) 0%,rgba(255,255,255,0) 65%),#FFFFFF}
+.door::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;z-index:-1;background:var(--db)}
+.door.pat{--dt:#FFF0DC;--db:linear-gradient(90deg,#FFD166,#F28C6B)}
+.door.doc{--dt:#E3F5EC;--db:linear-gradient(90deg,#7FC8A9,#12876B)}
+.door-ic{border-radius:18px;box-shadow:inset 0 0 0 1px rgba(10,46,110,.05)}
+.bridge-in{box-shadow:var(--shadow-lg),0 0 0 6px var(--cream)}
+
+/* ---- «Як це працює» — темна смуга в тон банеру ---- */
+.how{position:relative;overflow:hidden;background:var(--grad);color:#FFFFFF}
+.how::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.22),rgba(255,209,102,0) 68%);top:-260px;right:-120px;pointer-events:none}
+.how .wrap{position:relative;padding-top:72px!important;padding-bottom:72px!important}
+.how h2.sec{color:#FFFFFF}
+.how .lead{color:#DCE8FF}
+.how ol{counter-reset:none;gap:22px!important}
+.how ol li{position:relative;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:26px;backdrop-filter:blur(4px);gap:12px!important}
+.how ol li strong{color:#FFFFFF;font-size:21px!important;line-height:1.25}
+.how ol li .muted{color:#DCE8FF;font-size:17px;line-height:1.55}
+.how .num{width:52px;height:52px;font-size:22px;color:#0A2E6E;box-shadow:0 8px 18px -8px rgba(0,0,0,.35)}
+.how .n1{background:linear-gradient(135deg,#FFE29A,#FFD166)}
+.how .n2{background:linear-gradient(135deg,#C9F0DD,#7FC8A9)}
+.how .n3{background:linear-gradient(135deg,#E3EEFF,#A9C8FF)}
+
+/* ---- «Погіршився стан?» — біла картка з червоним акцентом ---- */
+.sos{background:#FFFFFF;border:0;border-left:8px solid #B23A1E;border-radius:24px;box-shadow:var(--shadow-lg);padding:28px 32px}
+.sos > span:first-child{background:#FFE1D6!important}
+
+/* ---- загальні картки ---- */
+.card{border-radius:24px;box-shadow:var(--shadow)}
+.tile{position:relative;overflow:hidden;isolation:isolate}
+.tile::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 90% at 100% 100%,var(--ft,#F4F7FB) 0%,rgba(255,255,255,0) 70%),#FFFFFF}
+.tile::after{content:"";position:absolute;right:-26px;bottom:-30px;width:150px;height:150px;z-index:-1;background:var(--fi) center/contain no-repeat;filter:blur(3px);opacity:.22}
+#porady .tile:nth-child(1){--ft:#E8F7EF;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%236CC49E' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 82V22a8 8 0 0 1 8-8h56v64H26a8 8 0 0 0-8 8z'/%3E%3Cpath d='M34 32h32M34 48h24'/%3E%3C/svg%3E")}
+#porady .tile:nth-child(2){--ft:#FFF0E6;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23F0A27A' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='10' y='22' width='80' height='58' rx='12'/%3E%3Cpath d='M42 38v26l22-13z'/%3E%3C/svg%3E")}
+#porady .tile:nth-child(3){--ft:#EAF2FF;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%236FA0EE' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 86C30 72 12 58 12 38a20 20 0 0 1 38-9 20 20 0 0 1 38 9c0 20-18 34-38 48z'/%3E%3C/svg%3E")}
+
+/* ---- підвал: глибокий синій, як банер ---- */
+.ftr{position:relative;overflow:hidden;background:var(--grad-deep)}
+.ftr::before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(127,200,169,.18),rgba(127,200,169,0) 70%);bottom:-240px;left:-120px;pointer-events:none}
+.ftr > *{position:relative}
+.ftr h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#FFD166}
+
+/* ---- шапки внутрішніх сторінок — як банер ---- */
+.pg-head{position:relative;overflow:hidden;background:var(--grad)}
+.pg-head::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.26),rgba(255,209,102,0) 68%);top:-250px;left:-140px;pointer-events:none}
+.pg-head::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(127,200,169,.28),rgba(127,200,169,0) 70%);bottom:-220px;right:-80px;pointer-events:none}
+.pg-head .wrap{position:relative;z-index:1;padding-top:44px;padding-bottom:44px;gap:14px}
+.pg-head h1{color:#FFFFFF;font-size:48px!important;line-height:1.08}
+.pg-head .lead{color:#E6F0FF}
+.pg-head > .wrap > a{color:#FFD166!important;align-self:flex-start;background:rgba(255,255,255,.12);border-radius:999px;padding:8px 16px 8px 12px}
+.pg-head + main{padding-top:40px!important}
+
+/* ---- кольорові секції внутрішніх сторінок → білі картки з пастельним кутом ---- */
+.site section[style*="background:var(--mint)"],.site section[style*="background:var(--sky)"]{position:relative;overflow:hidden;isolation:isolate;background:#FFFFFF!important;border-radius:24px;box-shadow:var(--shadow)}
+.site section[style*="background:var(--mint)"]::before,.site section[style*="background:var(--sky)"]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.site section[style*="background:var(--mint)"]::before{background:radial-gradient(90% 90% at 100% 100%,#E3F5EC 0%,rgba(255,255,255,0) 65%)}
+.site section[style*="background:var(--sky)"]::before{background:radial-gradient(90% 90% at 100% 100%,#E6F0FF 0%,rgba(255,255,255,0) 65%)}
+.site section[style*="background:var(--mint)"]{border-left:6px solid #7FC8A9}
+.site section[style*="background:var(--sky)"]{border-left:6px solid #6FA0EE}
+
+/* ---- кроки встановлення й двоетапної перевірки ---- */
+.step{background:#FFFFFF;box-shadow:var(--shadow)}
+.step[style*="background:var(--cream)"]{background:#FFFFFF!important;box-shadow:inset 0 0 0 1px #F0E4D6}
+.num{box-shadow:0 8px 16px -8px rgba(10,46,110,.35)}
+.n1{background:linear-gradient(135deg,#FFE29A,#FFD166)}
+.n2{background:linear-gradient(135deg,#D7F3E5,#9ED8BD)}
+.n3{background:linear-gradient(135deg,#E3EEFF,#B5CFFF)}
+.n4{background:linear-gradient(135deg,#FFE6D8,#FFC2A3)}
+
+/* ---- попередження ---- */
+.warn{background:#FFFFFF;border:0;border-left:8px solid #F0B429;box-shadow:var(--shadow)}
+.warn[style*="border-color:#E5917A"]{border-left-color:#B23A1E!important}
+
+/* ---- таблиці ---- */
+.tblbox{box-shadow:var(--shadow)}
+th{background:linear-gradient(180deg,#EEF4FF,#E3EDFF);color:#0A2E6E}
+tbody tr:nth-child(even) td{background:#FFFCF8}
+
+/* ---- блок «Перш ніж почати» ---- */
+.site div[style*="background:var(--sun-soft)"]{background:linear-gradient(135deg,#FFF6DE,#FFF0CC)!important;box-shadow:inset 0 0 0 1px rgba(240,180,41,.25)}
+
+@container (max-width: 720px){
+  .site h2.sec{font-size:30px!important}
+  .hero h1{font-size:38px}
+  .hero .wrap{padding-top:36px;padding-bottom:44px}
+  .how .wrap{padding-top:48px!important;padding-bottom:48px!important}
+  .how ol li{padding:22px}
+  .pg-head h1{font-size:34px!important}
+  .pg-head .wrap{padding-top:30px;padding-bottom:32px}
+  .pg-head + main{padding-top:28px!important}
+  .sos{padding:22px}
+}
+/* дрібні виправлення після перегляду */
+tr[style] td{background:transparent!important}
+#v-konfidentsiinist h2.sec,.site section[style*="background:var(--mint)"] h2.sec,.site section[style*="background:var(--sky)"] h2.sec,#dvoetapna h2.sec,#yak h2.sec{font-size:32px!important}
+@container (max-width: 720px){#v-konfidentsiinist h2.sec,.site section[style*="background:var(--mint)"] h2.sec,.site section[style*="background:var(--sky)"] h2.sec,#dvoetapna h2.sec,#yak h2.sec{font-size:26px!important}}
+.site p .ph,.site span.small .ph{white-space:normal}
+/* ================================================================
+   20.11 редакція (19.11 ввечері): шрифти Geologica (заголовки) + Onest (текст),
+   симетрія, плавні пастельні переходи між розділами
+   ================================================================ */
+.site{font-family:Onest,sans-serif;font-weight:400;letter-spacing:-.003em}
+.site h1,.site h2,.site h3,.logo-name b,.feat h3,.site strong[style*="font-weight:800"],.door h2,.ftr .col b{font-family:Geologica,Onest,sans-serif!important;letter-spacing:-.025em}
+.site h1,.site h2{font-weight:700}
+.site h3,.site strong[style*="font-weight:800"]{font-weight:700}
+.btn{font-family:Onest,sans-serif;font-weight:700}
+.lead{font-family:Onest,sans-serif;font-weight:400;color:#2B4C86}
+.hand{font-family:Onest,sans-serif;font-weight:600;letter-spacing:.16em}
+
+/* ---- плавний пастельний перелив по всій сторінці ---- */
+.site{background:#FFF8F0}
+.view{background:linear-gradient(180deg,#F3F7FF 0%,#FFF8F0 9%,#FFF3E8 22%,#F2F8F3 38%,#F6F3FC 54%,#EEF4FF 70%,#F3FAF6 84%,#FFF6EC 100%)}
+.hero,.how+section,.doors,#vmiie,#porady{background:transparent}
+.hero{background:radial-gradient(55% 60% at 90% 35%,rgba(255,209,102,.20),rgba(255,209,102,0) 70%),radial-gradient(45% 55% at 4% 85%,rgba(127,200,169,.16),rgba(127,200,169,0) 70%)}
+/* темні смуги м'яко розчиняються в пастелі, без різкої межі */
+.banner{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 150px),rgba(0,0,0,.92) calc(100% - 120px),rgba(0,0,0,.72) calc(100% - 90px),rgba(0,0,0,.42) calc(100% - 60px),rgba(0,0,0,.16) calc(100% - 30px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 150px),rgba(0,0,0,.92) calc(100% - 120px),rgba(0,0,0,.72) calc(100% - 90px),rgba(0,0,0,.42) calc(100% - 60px),rgba(0,0,0,.16) calc(100% - 30px),transparent 100%)}
+.banner-in{padding-bottom:150px}
+.how{-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.16) 30px,rgba(0,0,0,.42) 60px,rgba(0,0,0,.72) 90px,rgba(0,0,0,.92) 120px,#000 150px,#000 calc(100% - 150px),rgba(0,0,0,.92) calc(100% - 120px),rgba(0,0,0,.72) calc(100% - 90px),rgba(0,0,0,.42) calc(100% - 60px),rgba(0,0,0,.16) calc(100% - 30px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.16) 30px,rgba(0,0,0,.42) 60px,rgba(0,0,0,.72) 90px,rgba(0,0,0,.92) 120px,#000 150px,#000 calc(100% - 150px),rgba(0,0,0,.92) calc(100% - 120px),rgba(0,0,0,.72) calc(100% - 90px),rgba(0,0,0,.42) calc(100% - 60px),rgba(0,0,0,.16) calc(100% - 30px),transparent 100%)}
+.how .wrap{padding-top:160px!important;padding-bottom:160px!important}
+.pg-head{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 150px),rgba(0,0,0,.92) calc(100% - 120px),rgba(0,0,0,.72) calc(100% - 90px),rgba(0,0,0,.42) calc(100% - 60px),rgba(0,0,0,.16) calc(100% - 30px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 150px),rgba(0,0,0,.92) calc(100% - 120px),rgba(0,0,0,.72) calc(100% - 90px),rgba(0,0,0,.42) calc(100% - 60px),rgba(0,0,0,.16) calc(100% - 30px),transparent 100%)}
+.pg-head .wrap{padding-bottom:150px}
+.pg-head + main{padding-top:8px!important}
+.ftr{-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.16) 30px,rgba(0,0,0,.42) 60px,rgba(0,0,0,.72) 90px,rgba(0,0,0,.92) 120px,#000 150px);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.16) 30px,rgba(0,0,0,.42) 60px,rgba(0,0,0,.72) 90px,rgba(0,0,0,.92) 120px,#000 150px)}
+.ftr > .wrap:first-child{padding-top:150px!important}
+
+/* ---- симетрія: заголовки розділів по центру ---- */
+#vmiie > .hand,#porady > .hand{display:flex!important;width:fit-content;margin-left:auto!important;margin-right:auto!important}
+#vmiie > h2,#vmiie > .lead,#porady > h2,#porady > .lead,.how .wrap > h2,.how .wrap > .lead{text-align:center;margin-left:auto!important;margin-right:auto!important;max-width:680px}
+.pg-head .wrap{align-items:center;text-align:center}
+.pg-head .lead{margin-left:auto;margin-right:auto}
+.pg-head .note{align-self:center;text-align:left}
+.pg-head > .wrap > a{align-self:center}
+#v-shchodennyk main > section > h2.sec,#v-likari main > section > h2.sec{text-align:center}
+#v-likari main > section > .muted{text-align:center}
+.sos{justify-content:center}
+
+@container (max-width: 720px){
+  .hand{letter-spacing:.1em;font-size:12.5px;line-height:1.35;border-radius:18px;padding:9px 14px 9px 12px;white-space:normal}
+  .banner-in{padding-bottom:120px}
+  .how .wrap{padding-top:130px!important;padding-bottom:130px!important}
+  .pg-head .wrap{padding-bottom:130px}
+  .ftr > .wrap:first-child{padding-top:130px!important}
+}
+@container (max-width: 720px){
+  #dvoetapna,.site section.card[style*="padding:34px"],.site section[style*="padding:30px 34px"],.site section.card[style*="padding:32px"]{padding:22px 16px!important}
+  .step{padding:14px!important;gap:12px}
+  .step .num,.tile .num{width:44px;height:44px;font-size:19px}
+  .warn{padding:16px 16px 16px 14px;gap:12px}
+}
+
+/* ---- фоновий мотив усього сайту: елементи кольорової емблеми (сонечко, сердечко, листочок),
+   білі пастельні кільця, пташки, іскорки, усмішки — легкість і оптимізм ---- */
+.view{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='1200' viewBox='0 0 960 1200'%3E%3Cdefs%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='350' cy='1163' r='156' fill='none' stroke='%23CDEFDF' stroke-width='17' opacity='0.70' filter='url(%23b)'/%3E%3Ccircle cx='892' cy='817' r='123' fill='none' stroke='%23FFE9B8' stroke-width='17' opacity='0.67' filter='url(%23b)'/%3E%3Ccircle cx='892' cy='817' r='79' fill='none' stroke='%23FFFFFF' stroke-width='10' opacity='.6' filter='url(%23b)'/%3E%3Ccircle cx='141' cy='689' r='99' fill='none' stroke='%23FFD9C7' stroke-width='20' opacity='0.74' filter='url(%23b)'/%3E%3Ccircle cx='141' cy='689' r='63' fill='none' stroke='%23FFFFFF' stroke-width='8' opacity='.6' filter='url(%23b)'/%3E%3Ccircle cx='464' cy='1180' r='101' fill='none' stroke='%23FFD9C7' stroke-width='20' opacity='0.73' filter='url(%23b)'/%3E%3Ccircle cx='464' cy='1180' r='65' fill='none' stroke='%23FFFFFF' stroke-width='9' opacity='.6' filter='url(%23b)'/%3E%3Ccircle cx='895' cy='357' r='117' fill='none' stroke='%23CDEFDF' stroke-width='18' opacity='0.72' filter='url(%23b)'/%3E%3Ccircle cx='493' cy='1159' r='101' fill='none' stroke='%23D7E6FF' stroke-width='24' opacity='0.60' filter='url(%23b)'/%3E%3Ccircle cx='493' cy='1159' r='65' fill='none' stroke='%23FFFFFF' stroke-width='10' opacity='.6' filter='url(%23b)'/%3E%3Ccircle cx='744' cy='862' r='102' fill='none' stroke='%23FFFFFF' stroke-width='29' opacity='0.73' filter='url(%23b)'/%3E%3Ccircle cx='287' cy='1068' r='147' fill='none' stroke='%23FFFFFF' stroke-width='18' opacity='0.70' filter='url(%23b)'/%3E%3Ccircle cx='287' cy='1068' r='94' fill='none' stroke='%23FFFFFF' stroke-width='11' opacity='.6' filter='url(%23b)'/%3E%3Ccircle cx='474' cy='503' r='170' fill='none' stroke='%23E7DCFA' stroke-width='26' opacity='0.68' filter='url(%23b)'/%3E%3Cg transform='translate(634 524) scale(1.00)'%3E%3Ccircle r='70' fill='none' stroke='%23FFFFFF' stroke-width='14' opacity='.75'/%3E%3Ccircle r='43' fill='none' stroke='%23FFF0C9' stroke-width='8' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(86 822) scale(1.00)'%3E%3Ccircle r='52' fill='none' stroke='%23FFFFFF' stroke-width='10' opacity='.75'/%3E%3Ccircle r='32' fill='none' stroke='%23FFF0C9' stroke-width='6' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(618 155) scale(1.00)'%3E%3Ccircle r='40' fill='none' stroke='%23FFFFFF' stroke-width='8' opacity='.75'/%3E%3Ccircle r='25' fill='none' stroke='%23FFF0C9' stroke-width='5' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(289 159) scale(1.00)'%3E%3Ccircle r='60' fill='none' stroke='%23FFFFFF' stroke-width='12' opacity='.75'/%3E%3Ccircle r='37' fill='none' stroke='%23FFF0C9' stroke-width='7' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(817 845) scale(1.00)'%3E%3Ccircle r='30' fill='none' stroke='%23FFFFFF' stroke-width='8' opacity='.75'/%3E%3Ccircle r='19' fill='none' stroke='%23FFF0C9' stroke-width='5' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(179 770) scale(1.00)'%3E%3Ccircle r='24' fill='none' stroke='%23FFFFFF' stroke-width='8' opacity='.75'/%3E%3Ccircle r='15' fill='none' stroke='%23FFF0C9' stroke-width='5' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(112 334) scale(1.00)'%3E%3Ccircle r='84' fill='none' stroke='%23FFFFFF' stroke-width='16' opacity='.75'/%3E%3Ccircle r='52' fill='none' stroke='%23FFF0C9' stroke-width='10' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(359 285) scale(1.00)'%3E%3Ccircle r='46' fill='none' stroke='%23FFFFFF' stroke-width='9' opacity='.75'/%3E%3Ccircle r='29' fill='none' stroke='%23FFF0C9' stroke-width='5' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(341 1100) scale(0.70)'%3E%3Cg opacity='.6'%3E%3Ccircle r='8' fill='%23FFD166'/%3E%3Cpath d='M14.0 0.0L20.0 0.0M9.9 9.9L14.1 14.1M0.0 14.0L0.0 20.0M-9.9 9.9L-14.1 14.1M-14.0 0.0L-20.0 0.0M-9.9 -9.9L-14.1 -14.1M-0.0 -14.0L-0.0 -20.0M9.9 -9.9L14.1 -14.1' stroke='%23FFD166' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(329 722) scale(2.80)'%3E%3Cg opacity='.6'%3E%3Ccircle r='8' fill='%23FFD166'/%3E%3Cpath d='M14.0 0.0L20.0 0.0M9.9 9.9L14.1 14.1M0.0 14.0L0.0 20.0M-9.9 9.9L-14.1 14.1M-14.0 0.0L-20.0 0.0M-9.9 -9.9L-14.1 -14.1M-0.0 -14.0L-0.0 -20.0M9.9 -9.9L14.1 -14.1' stroke='%23FFD166' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(490 489) scale(1.70)'%3E%3Cg opacity='.6'%3E%3Ccircle r='8' fill='%23FFD166'/%3E%3Cpath d='M14.0 0.0L20.0 0.0M9.9 9.9L14.1 14.1M0.0 14.0L0.0 20.0M-9.9 9.9L-14.1 14.1M-14.0 0.0L-20.0 0.0M-9.9 -9.9L-14.1 -14.1M-0.0 -14.0L-0.0 -20.0M9.9 -9.9L14.1 -14.1' stroke='%23FFD166' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(239 963) scale(1.30)'%3E%3Cg opacity='.6'%3E%3Ccircle r='8' fill='%23FFD166'/%3E%3Cpath d='M14.0 0.0L20.0 0.0M9.9 9.9L14.1 14.1M0.0 14.0L0.0 20.0M-9.9 9.9L-14.1 14.1M-14.0 0.0L-20.0 0.0M-9.9 -9.9L-14.1 -14.1M-0.0 -14.0L-0.0 -20.0M9.9 -9.9L14.1 -14.1' stroke='%23FFD166' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(594 276) scale(1.00)'%3E%3Cg opacity='.6'%3E%3Ccircle r='8' fill='%23FFD166'/%3E%3Cpath d='M14.0 0.0L20.0 0.0M9.9 9.9L14.1 14.1M0.0 14.0L0.0 20.0M-9.9 9.9L-14.1 14.1M-14.0 0.0L-20.0 0.0M-9.9 -9.9L-14.1 -14.1M-0.0 -14.0L-0.0 -20.0M9.9 -9.9L14.1 -14.1' stroke='%23FFD166' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(889 570) scale(2.20)'%3E%3Cg opacity='.6'%3E%3Ccircle r='8' fill='%23FFD166'/%3E%3Cpath d='M14.0 0.0L20.0 0.0M9.9 9.9L14.1 14.1M0.0 14.0L0.0 20.0M-9.9 9.9L-14.1 14.1M-14.0 0.0L-20.0 0.0M-9.9 -9.9L-14.1 -14.1M-0.0 -14.0L-0.0 -20.0M9.9 -9.9L14.1 -14.1' stroke='%23FFD166' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(370 1014) scale(0.70)'%3E%3Cg opacity='.6'%3E%3Ccircle r='8' fill='%23FFD166'/%3E%3Cpath d='M14.0 0.0L20.0 0.0M9.9 9.9L14.1 14.1M0.0 14.0L0.0 20.0M-9.9 9.9L-14.1 14.1M-14.0 0.0L-20.0 0.0M-9.9 -9.9L-14.1 -14.1M-0.0 -14.0L-0.0 -20.0M9.9 -9.9L14.1 -14.1' stroke='%23FFD166' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(451 1109) scale(2.80)'%3E%3Cg opacity='.6'%3E%3Ccircle r='8' fill='%23FFD166'/%3E%3Cpath d='M14.0 0.0L20.0 0.0M9.9 9.9L14.1 14.1M0.0 14.0L0.0 20.0M-9.9 9.9L-14.1 14.1M-14.0 0.0L-20.0 0.0M-9.9 -9.9L-14.1 -14.1M-0.0 -14.0L-0.0 -20.0M9.9 -9.9L14.1 -14.1' stroke='%23FFD166' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(836 724) scale(2.80)'%3E%3Cpath transform='translate(-13 -12)' d='M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z' fill='%23F28C6B' opacity='.5'/%3E%3C/g%3E%3Cg transform='translate(259 881) scale(1.00)'%3E%3Cpath transform='translate(-13 -12)' d='M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z' fill='%23F28C6B' opacity='.5'/%3E%3C/g%3E%3Cg transform='translate(797 59) scale(0.70)'%3E%3Cpath transform='translate(-13 -12)' d='M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z' fill='%23F28C6B' opacity='.5'/%3E%3C/g%3E%3Cg transform='translate(683 1105) scale(1.70)'%3E%3Cpath transform='translate(-13 -12)' d='M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z' fill='%23F28C6B' opacity='.5'/%3E%3C/g%3E%3Cg transform='translate(154 602) scale(1.00)'%3E%3Cpath transform='translate(-13 -12)' d='M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z' fill='%23F28C6B' opacity='.5'/%3E%3C/g%3E%3Cg transform='translate(657 1052) scale(0.70)'%3E%3Cpath transform='translate(-13 -12)' d='M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z' fill='%23F28C6B' opacity='.5'/%3E%3C/g%3E%3Cg transform='translate(109 694) scale(1.00)'%3E%3Cpath transform='translate(-13 -12)' d='M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z' fill='%23F28C6B' opacity='.5'/%3E%3C/g%3E%3Cg transform='translate(917 417) scale(2.20)'%3E%3Cpath transform='translate(-13 -12)' d='M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z' fill='%23F28C6B' opacity='.5'/%3E%3C/g%3E%3Cg transform='translate(781 382) scale(2.80)'%3E%3Cpath transform='translate(-13 -12)' d='M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z' fill='%23F28C6B' opacity='.5'/%3E%3C/g%3E%3Cg transform='translate(420 730) scale(0.70)'%3E%3Cpath transform='translate(-13 -12)' d='M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z' fill='%23F28C6B' opacity='.5'/%3E%3C/g%3E%3Cg transform='translate(825 626) scale(1.00)'%3E%3Cg transform='rotate(-11)' opacity='.55'%3E%3Cpath d='M-18 6c6-18 22-24 36-18-4 16-20 26-36 18z' fill='%237FC8A9'/%3E%3Cpath d='M-15 5c10-6 20-11 30-17' stroke='%23FFFFFF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(803 129) scale(2.20)'%3E%3Cg transform='rotate(9)' opacity='.55'%3E%3Cpath d='M-18 6c6-18 22-24 36-18-4 16-20 26-36 18z' fill='%237FC8A9'/%3E%3Cpath d='M-15 5c10-6 20-11 30-17' stroke='%23FFFFFF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(164 886) scale(1.00)'%3E%3Cg transform='rotate(-35)' opacity='.55'%3E%3Cpath d='M-18 6c6-18 22-24 36-18-4 16-20 26-36 18z' fill='%237FC8A9'/%3E%3Cpath d='M-15 5c10-6 20-11 30-17' stroke='%23FFFFFF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(334 850) scale(1.30)'%3E%3Cg transform='rotate(35)' opacity='.55'%3E%3Cpath d='M-18 6c6-18 22-24 36-18-4 16-20 26-36 18z' fill='%237FC8A9'/%3E%3Cpath d='M-15 5c10-6 20-11 30-17' stroke='%23FFFFFF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(793 1015) scale(2.80)'%3E%3Cg transform='rotate(-35)' opacity='.55'%3E%3Cpath d='M-18 6c6-18 22-24 36-18-4 16-20 26-36 18z' fill='%237FC8A9'/%3E%3Cpath d='M-15 5c10-6 20-11 30-17' stroke='%23FFFFFF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(489 612) scale(2.80)'%3E%3Cg transform='rotate(-9)' opacity='.55'%3E%3Cpath d='M-18 6c6-18 22-24 36-18-4 16-20 26-36 18z' fill='%237FC8A9'/%3E%3Cpath d='M-15 5c10-6 20-11 30-17' stroke='%23FFFFFF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(76 112) scale(0.70)'%3E%3Cg transform='rotate(-21)' opacity='.55'%3E%3Cpath d='M-18 6c6-18 22-24 36-18-4 16-20 26-36 18z' fill='%237FC8A9'/%3E%3Cpath d='M-15 5c10-6 20-11 30-17' stroke='%23FFFFFF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(614 686) scale(1.70)'%3E%3Cg transform='rotate(45)' opacity='.55'%3E%3Cpath d='M-18 6c6-18 22-24 36-18-4 16-20 26-36 18z' fill='%237FC8A9'/%3E%3Cpath d='M-15 5c10-6 20-11 30-17' stroke='%23FFFFFF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(438 942) scale(1.30)'%3E%3Cg transform='rotate(-38)' opacity='.55'%3E%3Cpath d='M-18 6c6-18 22-24 36-18-4 16-20 26-36 18z' fill='%237FC8A9'/%3E%3Cpath d='M-15 5c10-6 20-11 30-17' stroke='%23FFFFFF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(445 150) scale(2.80)'%3E%3Cg transform='rotate(-15)' opacity='.55'%3E%3Cpath d='M-18 6c6-18 22-24 36-18-4 16-20 26-36 18z' fill='%237FC8A9'/%3E%3Cpath d='M-15 5c10-6 20-11 30-17' stroke='%23FFFFFF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(714 909) scale(1.70)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23F6B8A0' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(587 913) scale(2.20)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23FFD166' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(658 1014) scale(1.30)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23A9C8FF' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(440 27) scale(1.70)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23FFD166' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(699 449) scale(0.70)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23A9C8FF' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(706 1177) scale(1.00)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23A9C8FF' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(845 904) scale(0.70)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23A9C8FF' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(39 527) scale(2.20)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23FFD166' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(666 842) scale(1.70)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%239ED8BD' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(68 607) scale(2.20)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23A9C8FF' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(244 1157) scale(2.80)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23F6B8A0' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(338 915) scale(2.20)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23FFD166' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(720 398) scale(0.70)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(220 1035) scale(1.70)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(582 1052) scale(2.80)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(564 368) scale(1.00)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(851 404) scale(0.70)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(336 399) scale(1.00)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(783 517) scale(1.00)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(857 23) scale(1.30)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(77 1135) scale(2.80)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(847 266) scale(1.20)'%3E%3Cg opacity='.55'%3E%3Ccircle r='13' fill='%23FFE7A8'/%3E%3Ccircle cx='-4.5' cy='-3' r='1.6' fill='%23C98A1E'/%3E%3Ccircle cx='4.5' cy='-3' r='1.6' fill='%23C98A1E'/%3E%3Cpath d='M-6 3q6 6 12 0' fill='none' stroke='%23C98A1E' stroke-width='1.8' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(233 61) scale(1.20)'%3E%3Cg opacity='.55'%3E%3Ccircle r='13' fill='%23FFE7A8'/%3E%3Ccircle cx='-4.5' cy='-3' r='1.6' fill='%23C98A1E'/%3E%3Ccircle cx='4.5' cy='-3' r='1.6' fill='%23C98A1E'/%3E%3Cpath d='M-6 3q6 6 12 0' fill='none' stroke='%23C98A1E' stroke-width='1.8' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(159 111) scale(1.70)'%3E%3Cg opacity='.55'%3E%3Ccircle r='13' fill='%23FFE7A8'/%3E%3Ccircle cx='-4.5' cy='-3' r='1.6' fill='%23C98A1E'/%3E%3Ccircle cx='4.5' cy='-3' r='1.6' fill='%23C98A1E'/%3E%3Cpath d='M-6 3q6 6 12 0' fill='none' stroke='%23C98A1E' stroke-width='1.8' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(267 261) scale(0.80)'%3E%3Cg opacity='.55'%3E%3Ccircle r='13' fill='%23FFE7A8'/%3E%3Ccircle cx='-4.5' cy='-3' r='1.6' fill='%23C98A1E'/%3E%3Ccircle cx='4.5' cy='-3' r='1.6' fill='%23C98A1E'/%3E%3Cpath d='M-6 3q6 6 12 0' fill='none' stroke='%23C98A1E' stroke-width='1.8' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(652 1182) scale(0.60)'%3E%3Ccircle r='4' fill='%23F6B8A0' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(192 218) scale(1.00)'%3E%3Ccircle r='4' fill='%23A9C8FF' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(755 286) scale(0.60)'%3E%3Ccircle r='4' fill='%23D9C8F5' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(876 871) scale(2.00)'%3E%3Ccircle r='4' fill='%23F6B8A0' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(732 230) scale(2.00)'%3E%3Ccircle r='4' fill='%23D9C8F5' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(811 307) scale(2.00)'%3E%3Ccircle r='4' fill='%23F6B8A0' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(674 882) scale(1.50)'%3E%3Ccircle r='4' fill='%239ED8BD' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(512 407) scale(2.00)'%3E%3Ccircle r='4' fill='%23A9C8FF' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(503 993) scale(1.50)'%3E%3Ccircle r='4' fill='%239ED8BD' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(539 936) scale(1.00)'%3E%3Ccircle r='4' fill='%23A9C8FF' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(334 597) scale(2.00)'%3E%3Ccircle r='4' fill='%23A9C8FF' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(33 94) scale(1.00)'%3E%3Ccircle r='4' fill='%239ED8BD' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(447 686) scale(0.60)'%3E%3Ccircle r='4' fill='%23FFD166' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(867 1139) scale(1.00)'%3E%3Ccircle r='4' fill='%23FFD166' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(629 948) scale(2.00)'%3E%3Ccircle r='4' fill='%23FFD166' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(506 250) scale(1.50)'%3E%3Ccircle r='4' fill='%23F6B8A0' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(365 964) scale(1.00)'%3E%3Ccircle r='4' fill='%23A9C8FF' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(931 881) scale(2.00)'%3E%3Ccircle r='4' fill='%239ED8BD' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(904 261) scale(1.00)'%3E%3Ccircle r='4' fill='%239ED8BD' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(924 714) scale(1.50)'%3E%3Ccircle r='4' fill='%23A9C8FF' opacity='.55'/%3E%3C/g%3E%3Ccircle cx='350' cy='-37' r='156' fill='none' stroke='%23CDEFDF' stroke-width='17' opacity='0.70' filter='url(%23b)'/%3E%3Ccircle cx='-68' cy='817' r='123' fill='none' stroke='%23FFE9B8' stroke-width='17' opacity='0.67' filter='url(%23b)'/%3E%3Ccircle cx='-68' cy='817' r='79' fill='none' stroke='%23FFFFFF' stroke-width='10' opacity='.6' filter='url(%23b)'/%3E%3Ccircle cx='464' cy='-20' r='101' fill='none' stroke='%23FFD9C7' stroke-width='20' opacity='0.73' filter='url(%23b)'/%3E%3Ccircle cx='464' cy='-20' r='65' fill='none' stroke='%23FFFFFF' stroke-width='9' opacity='.6' filter='url(%23b)'/%3E%3Ccircle cx='-65' cy='357' r='117' fill='none' stroke='%23CDEFDF' stroke-width='18' opacity='0.72' filter='url(%23b)'/%3E%3Ccircle cx='493' cy='-41' r='101' fill='none' stroke='%23D7E6FF' stroke-width='24' opacity='0.60' filter='url(%23b)'/%3E%3Ccircle cx='493' cy='-41' r='65' fill='none' stroke='%23FFFFFF' stroke-width='10' opacity='.6' filter='url(%23b)'/%3E%3Ccircle cx='287' cy='-132' r='147' fill='none' stroke='%23FFFFFF' stroke-width='18' opacity='0.70' filter='url(%23b)'/%3E%3Cg transform='translate(-43 417) scale(2.20)'%3E%3Cpath transform='translate(-13 -12)' d='M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z' fill='%23F28C6B' opacity='.5'/%3E%3C/g%3E%3Cg transform='translate(440 1227) scale(1.70)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23FFD166' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(706 -23) scale(1.00)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23A9C8FF' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(999 527) scale(2.20)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23FFD166' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(1028 607) scale(2.20)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23A9C8FF' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(244 -43) scale(2.80)'%3E%3Cpath d='M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11z' fill='%23F6B8A0' opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(857 1223) scale(1.30)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(77 -65) scale(2.80)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(1037 1135) scale(2.80)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(1037 -65) scale(2.80)'%3E%3Cpath d='M-14 0q7-8 14 0q7-8 14 0' fill='none' stroke='%236FA0EE' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#F3F7FF 0%,#FFF8F0 9%,#FFF3E8 22%,#F2F8F3 38%,#F6F3FC 54%,#EEF4FF 70%,#F3FAF6 84%,#FFF6EC 100%);background-repeat:repeat,no-repeat;background-size:960px auto,100% 100%;background-position:top center,0 0}
+@container (max-width: 720px){.view{background-size:640px auto,100% 100%}}
+/* ---- верхня панель: «скло», симетрія, тонка лінія в кольорах банера ---- */
+.hdr{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,250,244,.86));-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:0;box-shadow:0 10px 26px -18px rgba(10,46,110,.45)}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#FFD166,#F28C6B 25%,#014CB4 55%,#1F78C0 75%,#12876B);opacity:.85}
+.logo-mark{background:radial-gradient(120% 90% at 30% 18%,#4B8EF0 0%,#1E64D6 38%,#014CB4 70%,#003A8C 100%);box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,30,90,.45),0 0 0 3px #FFFFFF,0 0 0 5px #D6E4FA,0 8px 16px -6px rgba(1,60,150,.5)}
+.logo-name b{font-family:Geologica,Onest,sans-serif!important;font-weight:700;letter-spacing:-.02em}
+.pair{font-family:Onest,sans-serif;font-weight:600}
+.nav a{font-family:Onest,sans-serif;font-weight:600}
+.nav a.cur{background:linear-gradient(180deg,#2A74E0,#014CB4 60%,#003A8C);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 14px -8px rgba(1,60,150,.6)}
+/* перший блок після банера — ближче до нього */
+.hero .wrap{padding-top:12px}
+@container (max-width: 720px){
+  .hdr .wrap{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;align-items:center;gap:10px;padding-top:10px;padding-bottom:12px}
+  .hdr .logo{display:contents}
+  .hdr .logo-mark{width:60px;height:60px;justify-self:start}
+  .hdr .logo-mark svg{width:36px;height:37px}
+  .hdr .logo-name{justify-self:center;align-items:center}
+  .hdr .logo-name b{font-size:18.5px}
+  .hdr .pair{font-size:12.5px;margin-top:4px}
+  .hdr .menu-btn{justify-self:end}
+  .hero .wrap{padding-top:4px}
+}
+/* шапка на вузьких телефонах (360 і менше): нічого не обрізається */
+@container (max-width: 720px){
+  .hdr .wrap{grid-template-columns:clamp(46px,14cqw,60px) minmax(0,1fr) clamp(46px,14cqw,60px);gap:clamp(4px,2cqw,10px);padding-left:clamp(10px,3.5cqw,18px);padding-right:clamp(10px,3.5cqw,18px)}
+  .hdr .logo-mark,.hdr .menu-btn{width:clamp(46px,14cqw,60px);height:clamp(46px,14cqw,60px)}
+  .hdr .logo-mark svg{width:60%;height:auto}
+  .hdr .logo-name b{font-size:clamp(14px,4.5cqw,18.5px);white-space:nowrap}
+  .hdr .pair{font-size:clamp(9.5px,3.05cqw,12.5px);gap:clamp(2px,1cqw,5px)}
+  .hdr .pair .arr{width:clamp(14px,4.4cqw,20px);height:clamp(14px,4.4cqw,20px)}
+  .hdr .menu-btn .mb-l{font-size:clamp(9px,2.7cqw,11px)}
+  .hdr .menu-btn svg{width:clamp(18px,5.4cqw,22px);height:clamp(18px,5.4cqw,22px)}
+}
+
+/* м'яке світле «сяйво» під текстом першого блоку — фон не заважає читати */
+.hero .wrap{isolation:isolate}
+.hero-text{position:relative}
+.hero-text::before{content:"";position:absolute;inset:-40px -60px -30px -60px;z-index:-1;background:radial-gradient(closest-side,rgba(255,248,240,.92),rgba(255,248,240,.75) 60%,rgba(255,248,240,0));pointer-events:none}
+#vmiie > h2,#vmiie > .lead,#porady > h2,#porady > .lead{position:relative}
+
+/* підпис «Створено для комфортного життя…» — на своєму місці, лише піднятий ближче до банера */
+.hero{overflow:visible!important;position:relative;z-index:1}
+.view{overflow-x:clip}
+.hero-text > .hand:first-child{transform:translateY(-58px);position:relative;z-index:2}
+@container (max-width: 720px){.hero-text > .hand:first-child{transform:translateY(-48px)}}
+
+/* ---- меню на телефоні: стильний аркуш ---- */
+.nav .nt{font-weight:inherit}
+.nav .nsub{display:none}
+@container (max-width: 720px){
+  .nav{padding:14px 14px 22px;gap:8px;background:radial-gradient(70% 40% at 100% 0%,rgba(255,196,120,.55),rgba(255,196,120,0) 70%),radial-gradient(70% 40% at 0% 45%,rgba(214,196,250,.55),rgba(214,196,250,0) 70%),radial-gradient(80% 40% at 100% 100%,rgba(150,218,186,.6),rgba(150,218,186,0) 70%),linear-gradient(170deg,#FFE7CF 0%,#FBDDE3 30%,#E6DDFB 55%,#D6E7FF 78%,#D3F1E2 100%);border-bottom:0;border-radius:0 0 30px 30px;box-shadow:0 30px 50px -24px rgba(10,46,110,.45)}
+  .nav a{gap:14px;padding:12px 14px 12px 12px;border-radius:20px;background:#FFFFFF;box-shadow:0 10px 22px -12px rgba(10,46,110,.40),0 1px 0 rgba(255,255,255,.9) inset}
+  .nav a{white-space:normal;min-width:0}
+  .nav a span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+  .nav-extra .nav-cta{white-space:nowrap}
+  .nav .nt{font-family:Geologica,Onest,sans-serif;font-weight:700;font-size:18.5px;line-height:1.15;letter-spacing:-.02em;color:#0A2E6E}
+  .nav .nsub{display:block;font:500 13.5px/1.3 Onest,sans-serif;color:#4A6596;letter-spacing:0}
+  .nav .ni{box-sizing:content-box;width:22px;height:22px;padding:11px;border-radius:15px}
+  .nav a:nth-of-type(1) .ni{background:#FFF1CF;color:#A26A00}
+  .nav a:nth-of-type(2) .ni{background:#E3EEFF;color:#014CB4}
+  .nav a:nth-of-type(3) .ni{background:#DDF3E8;color:#12876B}
+  .nav a:nth-of-type(4) .ni{background:#FFE6D8;color:#B5541B}
+  .nav a:nth-of-type(5) .ni{background:#FFE1E1;color:#C2414B}
+  .nav a:nth-of-type(6) .ni{background:#ECE4FB;color:#6A4FB3}
+  .nav .nch{box-sizing:content-box;width:16px;height:16px;padding:7px;border-radius:50%;background:#F1F5FC;color:#6F86B3}
+  .nav a.cur{background:linear-gradient(120deg,#014CB4,#1F78C0 70%,#12876B)}
+  .nav a.cur .nt,.nav a.cur .nsub{color:#FFFFFF}
+  .nav a.cur .ni{background:rgba(255,255,255,.18);color:#FFFFFF}
+  .nav a.cur .nch{background:rgba(255,255,255,.18);color:#FFFFFF}
+  .nav-extra{margin-top:10px}
+  .nav-extra .nav-cta{background:linear-gradient(180deg,#2A74E0 0%,#014CB4 55%,#003A8C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 24px -10px rgba(1,60,150,.65);font-family:Onest,sans-serif;font-weight:700;font-size:19px;min-height:60px}
+}
+
+/* ---- там, де фоновий візерунок під текстом, — м'яко розмиваємо його (як великі розмиті кільця) ---- */
+.view{position:relative;z-index:0}
+.hero .wrap{isolation:auto!important}
+.hero-text::before{inset:-34px -44px -26px -44px!important;background:rgba(255,250,244,.30)!important;-webkit-backdrop-filter:blur(9px) saturate(1.05);backdrop-filter:blur(9px) saturate(1.05);-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+#vmiie > h2,#vmiie > .lead,#porady > h2,#porady > .lead,
+.view main > section:not(.card):not([style*="background"]) > h2,
+.view main > section:not(.card):not([style*="background"]) > p,
+.view main > section:not(.card):not([style*="background"]) > ul,
+.view main > p,
+.view main > section > p.small{position:relative}
+#vmiie > h2::before,#vmiie > .lead::before,#porady > h2::before,#porady > .lead::before,
+.view main > section:not(.card):not([style*="background"]) > h2::before,
+.view main > section:not(.card):not([style*="background"]) > p::before,
+.view main > section:not(.card):not([style*="background"]) > ul::before,
+.view main > p::before,
+.view main > section > p.small::before{content:"";position:absolute;inset:-18px -30px;z-index:-1;pointer-events:none;background:rgba(255,250,244,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:radial-gradient(closest-side,#000 65%,transparent 100%);mask-image:radial-gradient(closest-side,#000 65%,transparent 100%)}
+
+/* ---- картки можливостей: помірно груба пастельна обводка, один колір ---- */
+.feats .feat{border:3px solid #CCDAF6;box-shadow:0 10px 26px -16px rgba(10,46,110,.30)}
+
+/* ---- підвал: усе по центру ---- */
+.ftr .wrap{text-align:center}
+.ftr .wrap.grid > .col{align-items:center}
+.ftr .wrap.grid > .col > div{justify-content:center}
+.ftr .wrap[style*="space-between"]{justify-content:center!important;flex-direction:column;align-items:center;gap:6px!important}
+
+/* ---- підвал: емблема зверху, більша, усе по центру ---- */
+.ftr .wrap.grid > .col:first-child > div{flex-direction:column;gap:14px;align-items:center}
+.ftr .wrap.grid > .col:first-child .logo-mark{width:92px!important;height:92px!important;box-shadow:0 0 0 5px rgba(255,255,255,.18),0 0 0 11px rgba(255,255,255,.08),0 14px 30px -12px rgba(0,0,0,.45)!important}
+.ftr .wrap.grid > .col:first-child .logo-mark svg{width:58px;height:60px}
+.ftr .wrap.grid > .col:first-child b{font-size:24px!important}
+.ftr .wrap.grid > .col:first-child .pair{justify-content:center;font-size:15px}
+
+
+/* ---- «Що вміє Щоденник»: темніше насичене пастельне тло розділу (на всю ширину) ---- */
+#vmiie{position:relative;isolation:isolate}
+#vmiie::after{content:"";position:absolute;top:-40px;bottom:-40px;left:calc(50% - 50cqw);width:100cqw;z-index:-2;pointer-events:none;
+ background:radial-gradient(50% 35% at 0% 10%,rgba(255,180,110,.6),rgba(255,196,130,0) 70%),radial-gradient(50% 35% at 100% 55%,rgba(175,145,240,.6),rgba(196,170,245,0) 70%),radial-gradient(55% 35% at 0% 92%,rgba(110,195,155,.6),rgba(130,205,170,0) 70%),linear-gradient(180deg,rgba(170,195,245,.92) 0%,rgba(192,172,240,.92) 40%,rgba(160,208,235,.92) 75%,rgba(165,218,190,.92) 100%);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%)}
+#vmiie > h2::before,#vmiie > .lead::before{display:none}
+#vmiie > .lead{color:#1E3A72}
+
+/* ---- центрування коротких блоків зі значком угорі (довгі тексти — ліворуч) ---- */
+.sos{flex-direction:column;text-align:center;justify-content:center;align-items:center}
+.sos > .col{align-items:center;flex:0 1 auto!important}
+.how ol li{align-items:center;text-align:center}
+#porady .tile,#v-likari .grid > .tile{align-items:center;text-align:center}
+.door{align-items:center;text-align:center}
+.door > div:first-child{flex-direction:column;justify-content:center;gap:12px!important}
+.door .lead{margin-left:auto;margin-right:auto}
+.door > div[style*="flex-wrap"]{justify-content:center}
+.door .btn,.door button{align-self:center!important}
+
+/* ---- емблема в підвалі — точно як у шапці, лише більша ---- */
+.ftr .wrap.grid > .col:first-child .logo-mark{background:radial-gradient(120% 90% at 30% 18%,#4B8EF0 0%,#1E64D6 38%,#014CB4 70%,#003A8C 100%)!important;box-shadow:inset 0 3px 2px rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,30,90,.45),0 0 0 5px #FFFFFF,0 0 0 9px #D6E4FA,0 16px 30px -10px rgba(0,0,0,.5)!important}
+.ftr .wrap.grid > .col:first-child .logo-mark svg{color:#FFFFFF!important}
+
+/* ---- усі кнопки — об'ємні й «живі», як кнопка «Меню» ---- */
+.btn{position:relative;overflow:hidden;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease}
+.btn::before{content:"";position:absolute;left:18px;right:18px;top:4px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0));pointer-events:none}
+.btn-main{background:radial-gradient(120% 140% at 30% 0%,#4B8EF0 0%,#1E64D6 38%,#014CB4 70%,#003A8C 100%)!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,30,90,.45),0 0 0 3px #FFFFFF,0 0 0 5px #D6E4FA,0 12px 22px -8px rgba(1,60,150,.55)!important;text-shadow:0 1px 1px rgba(0,30,90,.45)}
+.btn-sec{background:linear-gradient(180deg,#FFFFFF 0%,#EEF4FF 100%)!important;border:2px solid #B9CDF3!important;box-shadow:inset 0 2px 1px #FFFFFF,inset 0 -4px 8px rgba(1,76,180,.10),0 10px 20px -12px rgba(10,46,110,.45)!important}
+.btn-sec::before{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0))}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px) scale(.97)!important}
+/* відблиск кнопки — під текстом, щоб верхній рядок не бліднув */
+.btn{isolation:isolate}
+.btn::before{z-index:-1}
+/* без голубого квадратика при натисканні (логотип, посилання, меню) — замість нього кнопка «утискається», як «Меню» */
+.site a,.site button,.site .logo{-webkit-tap-highlight-color:transparent}
+.site .logo:focus:not(:focus-visible){outline:none}
+.hdr .logo-mark{transition:transform .12s ease}
+.hdr .logo:active .logo-mark{transform:translateY(2px) scale(.97)}
+@media (prefers-reduced-motion: reduce){.hdr .logo:active .logo-mark{transform:none}}
+/* усі інші картки сайту — так само виразні, як «Що вміє Щоденник»: пастельна обводка й об'ємна тінь */
+.site .card:not(.door):not(.feat),.site .step,.site .tblbox{border:3px solid #CCDAF6;box-shadow:0 12px 28px -16px rgba(10,46,110,.38)!important}
+.site .tblbox{border-radius:24px}
+.site section.card[style*="background:var(--mint)"]{border-left:6px solid #7FC8A9!important}
+.site section.card[style*="background:var(--sky)"]{border-left:6px solid #6FA0EE!important}
+.site .step[style*="background:var(--cream)"]{box-shadow:0 10px 22px -16px rgba(10,46,110,.32)!important}
+/* підпис «Створено для…»: маленька емблема легко гойдається, смайлик весело похитується */
+.site .hand.hand-kid svg.kid{animation:kidFloat 5s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes kidFloat{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-4deg)}65%{transform:translateY(1px) rotate(3deg)}}
+.site .hand.hand-kid svg.crayon{animation:smileWiggle 3.8s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes smileWiggle{0%,55%,100%{transform:rotate(45deg) scale(1)}62%{transform:rotate(36deg) scale(1.08)}70%{transform:rotate(53deg) scale(1.08)}78%{transform:rotate(40deg) scale(1.03)}86%{transform:rotate(48deg) scale(1)}}
+@media (prefers-reduced-motion: reduce){.site .hand.hand-kid svg.kid,.site .hand.hand-kid svg.crayon{animation:none}}
+/* ноутбук: підпис «Створено для…» — в один рядок, а де не влазить — рівними рядками; емблема більша */
+@container (min-width: 721px){
+  .site .hand.hand-kid > span{text-wrap:balance}
+  .site .hand.hand-kid svg.kid{width:88px;height:88px}
+}
+@container (min-width: 1100px){
+  .site .hand.hand-kid{width:max-content;max-width:none;white-space:nowrap;position:relative;z-index:3}
+  .site .hand.hand-kid > span{white-space:nowrap;text-wrap:nowrap}
+}
+/* ноутбук: заголовок — дві фрази в два рядки */
+@container (min-width: 721px){
+  .hero h1 > span,.hero h1 > em{display:block;white-space:nowrap}
+}
+/* довгий напис на кнопці на телефоні переноситься, а не обрізається */
+@container (max-width: 720px){
+  .site .btn{white-space:normal;text-align:center;max-width:100%;padding:12px 22px;line-height:1.25;text-wrap:balance}
+}
+/* шапка: логотип і «Меню» — однакові кола на одній лінії, з повітрям до кольорової смужки */
+.hdr .logo-mark,.hdr .menu-btn{align-self:center;box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,30,90,.45),0 0 0 3px #FFFFFF,0 0 0 5px #D6E4FA,0 5px 10px -5px rgba(1,60,150,.5)}@container (max-width: 720px){
+  .hdr .wrap{padding-top:12px;padding-bottom:17px}
+}
+.btn-main:active{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -2px 6px rgba(0,30,90,.45),0 0 0 3px #FFFFFF,0 0 0 5px #D6E4FA,0 4px 8px -2px rgba(1,60,150,.5)!important}
+@keyframes btnHint{0%{transform:scale(1)}40%{transform:scale(1.035)}70%{transform:scale(.995)}100%{transform:scale(1)}}
+@keyframes btnRing{0%{box-shadow:0 0 0 0 rgba(1,76,180,.35)}100%{box-shadow:0 0 0 16px rgba(1,76,180,0)}}
+.btn-main{animation:btnHint 1.6s ease-in-out 1.2s 2}
+.btn-main::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:btnRing 1.6s ease-out 1.2s 2}
+@container (max-width: 720px){.btn{padding:0 20px}.door .btn{font-size:18px}}
+@media (prefers-reduced-motion: reduce){.btn-main,.btn-main::after{animation:none}.btn,.btn:active,.btn:hover{transform:none!important}}
+
+/* ---- значки «Я пацієнт» / «Я лікар» — об'ємні, як кнопка «Меню» ---- */
+.door .door-ic{position:relative;width:84px;height:84px;border-radius:26px}
+.door .door-ic::before{content:"";position:absolute;left:14px;right:14px;top:6px;height:34%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.door .door-ic svg{width:44px;height:44px;stroke:#FFFFFF;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));position:relative}
+.door.pat .door-ic{background:radial-gradient(120% 100% at 30% 15%,#FFE08A 0%,#FFB648 40%,#F28C2E 75%,#D2620A 100%)!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -5px 10px rgba(140,60,0,.40),0 0 0 4px #FFFFFF,0 0 0 7px #FFE3C2,0 14px 24px -8px rgba(210,98,10,.55)!important}
+.door.doc .door-ic{background:radial-gradient(120% 100% at 30% 15%,#9EEACB 0%,#4CC497 40%,#1A9E75 75%,#0E7259 100%)!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -5px 10px rgba(0,70,50,.40),0 0 0 4px #FFFFFF,0 0 0 7px #CDEFDF,0 14px 24px -8px rgba(14,114,89,.55)!important}
+@keyframes icFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.door .door-ic{animation:icFloat 3.2s ease-in-out infinite}
+.door.doc .door-ic{animation-delay:1.6s}
+@media (prefers-reduced-motion: reduce){.door .door-ic{animation:none}}
+
+/* ---- підписи-«пігулки» над заголовками — об'ємні й виразніші ---- */
+.site .hand{position:relative;overflow:hidden;font-weight:700;color:#014CB4;background:linear-gradient(180deg,#FFFFFF 0%,#EAF2FF 100%);border:2px solid #B9CDF3;box-shadow:inset 0 2px 1px #FFFFFF,inset 0 -4px 8px rgba(1,76,180,.12),0 0 0 3px rgba(255,255,255,.7),0 12px 22px -12px rgba(10,46,110,.5)}
+.site .hand::after{content:"";position:absolute;left:14px;right:14px;top:3px;height:40%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
+.site .hand::before{width:12px;height:12px;flex:none;background:radial-gradient(circle at 35% 30%,#7FE0B5 0%,#1FA67A 55%,#0E7259 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 0 0 4px #DDF3E8,0 2px 4px rgba(14,114,89,.4)}
+
+/* ---- фон нерухомий (рух усього візерунка давав ривки при гортанні) ---- */
+/* живими лишаються лише дрібні елементи: емблема, значки «Я пацієнт / Я лікар», кнопки */
+.hero-art svg{animation:emFloat 6s ease-in-out infinite;will-change:transform}
+@keyframes emFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion: reduce){.hero-art svg{animation:none}}
+
+/* підпис із дитячим малюнком: людина після пересадки радіє сонечку */
+.site .hand.hand-kid{gap:10px;padding-left:10px}
+.site .hand.hand-kid::before{display:none}
+.hand-kid .kid{flex:none;position:relative;z-index:1}
+/* підвал: блок «Важливо» — жовтим і в білій рамці */
+.ftr .ftr-imp{border:2.5px solid rgba(255,255,255,.9);border-radius:22px;padding:20px 18px;background:rgba(255,255,255,.06);box-shadow:0 0 0 5px rgba(255,255,255,.08)}
+.ftr .ftr-imp span{color:#FFD166;font-weight:600}
+.site .hand{z-index:0}
+.site .hand > span,.site .hand > svg{position:relative;z-index:2}
+.site .hand::after{z-index:1}
+
+/* салатовий «намальований олівцем» смайлик :) — одразу після останнього слова, повернутий на 45°, виходить за межі капсули */
+.site .hand.hand-kid{overflow:visible}
+.site .hand.hand-kid svg.crayon{display:inline-block;position:relative;width:64px;height:64px;margin:-32px -62px -32px -6px;vertical-align:-8px;transform:rotate(45deg);z-index:3}
+@container (max-width: 720px){.site .hand.hand-kid svg.crayon{width:58px;height:58px;margin:-30px -58px -30px -6px;vertical-align:-6px}.site .hand.hand-kid{padding-right:14px;letter-spacing:.06em}}
+
+/* телефон на банері вібрує, від нього розходяться біло-блакитні пастельні хвилі */
+.ph-vib{transform-box:fill-box;transform-origin:50% 50%;animation:phVib 3.6s ease-in-out infinite}
+@keyframes phVib{0%,58%,80%,100%{transform:rotate(0)}61%{transform:rotate(-2.6deg)}64%{transform:rotate(2.6deg)}67%{transform:rotate(-2.4deg)}70%{transform:rotate(2.2deg)}73%{transform:rotate(-1.4deg)}76%{transform:rotate(.8deg)}}
+.ph-waves{pointer-events:none}
+.ph-waves circle{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:phWave 3.6s ease-out infinite}
+.ph-waves circle:nth-child(1){animation-delay:2.1s}
+.ph-waves circle:nth-child(2){animation-delay:2.5s}
+.ph-waves circle:nth-child(3){animation-delay:2.9s}
+@keyframes phWave{0%{transform:scale(.85);opacity:0}8%{opacity:.7}100%{transform:scale(1.75);opacity:0}}
+.banner.paused .ph-vib,.banner.paused .ph-waves circle{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.ph-vib,.ph-waves circle{animation:none}.ph-waves{display:none}}
+
+/* підпис «Створено для… людиною після пересадки» — «автограф» (20.11): без капсули, велика емблема, верхній рядок великий зелений, нижній спокійний, смайлик після слова */
+.capv{position:relative;z-index:3;align-self:flex-start;display:inline-flex;align-items:center;gap:18px;padding:14px 30px 14px 14px;border-radius:40px;transform:translateY(-14px);text-wrap:balance;
+  background:radial-gradient(closest-side,rgba(255,252,246,.85),rgba(255,252,246,.55) 70%,rgba(255,252,246,0))}
+.capv-em{width:92px;height:92px;flex:none;filter:drop-shadow(0 10px 18px rgba(10,46,110,.18))}
+.capv-em svg.kidv{display:block;width:100%;height:100%;animation:kidFloat 5s ease-in-out infinite;transform-origin:50% 50%}
+.capv-t{display:flex;flex-direction:column;gap:2px}
+.capv-a{font:700 27px/1.18 Geologica,Onest,sans-serif;color:#12876B;letter-spacing:-.02em}
+.capv-b{font:500 18px/1.35 Onest,sans-serif;color:#2B4C86;margin-top:4px}
+.capv svg.smv{display:inline-block;width:56px;height:56px;margin:-20px -30px -24px 2px;vertical-align:-12px;transform:rotate(38deg);animation:smileWiggle 3.8s ease-in-out infinite;transform-origin:50% 50%}
+@container (max-width:720px){
+  .capv{gap:12px;padding:10px 26px 10px 8px;transform:translateY(-6px)}
+  .capv-em{width:70px;height:70px}
+  .capv-a{font-size:21px}.capv-b{font-size:15.5px}
+  .capv svg.smv{width:48px;height:48px;margin:-18px -24px -20px 0}
+}
+@media (prefers-reduced-motion: reduce){.capv-em svg.kidv,.capv svg.smv{animation:none}}
+
+/* підписи над заголовками — у стилі «Автографа» (20.11): без капсули, маленька кольорова емблема, звичайні літери */
+.eyb{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;font:700 22px/1.2 Geologica,Onest,sans-serif;letter-spacing:-.015em;color:#12876B}
+.eyb svg.eyb-em{flex:none;width:52px;height:52px;filter:drop-shadow(0 6px 12px rgba(10,46,110,.22));animation:kidFloat 5s ease-in-out infinite;transform-origin:50% 50%}
+.eyb-dark{color:#A8EBCB}
+.eyb-c{display:flex;width:fit-content;margin:0 auto 14px;padding:6px 26px 6px 6px;border-radius:40px;
+  background:radial-gradient(closest-side,rgba(255,252,246,.7),rgba(255,252,246,.35) 70%,rgba(255,252,246,0))}
+#vmiie > .eyb-c{display:flex}
+@container (max-width:720px){.eyb{font-size:19px;gap:10px}.eyb svg.eyb-em{width:44px;height:44px}}
+@media (prefers-reduced-motion: reduce){.eyb svg.eyb-em{animation:none}}
+
+/* «Безкоштовно / Без реклами / Може працювати без інтернету» — тихо й рівно (20.11, погляд UI-інженера):
+   без плашки, в один рядок на ноутбуці й стовпчиком на телефоні; пласкі пастельні значки, як у картках «Що вміє Щоденник»;
+   текст однаковий глибокий синій — колір лише в значках. Глянцеві об'ємні значки лишаються тільки в «Я пацієнт / Я лікар». */
+.site .perks{background:transparent;box-shadow:none;padding:0;gap:12px 28px;margin-top:10px;border-radius:0;flex-wrap:nowrap}
+.site .perks li{padding:0;gap:10px;font:700 17px/1.25 Geologica,Onest,sans-serif;letter-spacing:-.01em;color:#0A2E6E;box-shadow:none!important;white-space:nowrap}
+.site .perks .pk-ic{width:40px;height:40px;border-radius:13px;box-shadow:none}
+.site .perks .pk-ic svg{width:21px;height:21px}
+@container (max-width:900px){.site .perks{flex-wrap:wrap}}
+@container (max-width:720px){.site .perks{flex-direction:column;align-self:flex-start;padding:0;gap:12px}.site .perks li{padding:0;font-size:17px;white-space:normal}}
+/* більше повітря перед червоним попередженням — щоб стояло окремо */
+.hero-text > .note{margin-top:22px}
+/* шов фону: м'які плями кольору верхнього блоку обривалися рівною лінією на межі розділу — прибрано; світла зона під текстом тепер затухає плавно, без обрізаного краю */
+.site .hero{background:transparent!important}
+.hero-text::before{inset:-70px -110px -60px -110px!important;background:radial-gradient(closest-side,rgba(255,250,244,.55),rgba(255,250,244,.3) 55%,rgba(255,250,244,0))!important;
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask-image:radial-gradient(closest-side,#000 35%,rgba(0,0,0,.6) 65%,transparent 100%)!important;mask-image:radial-gradient(closest-side,#000 35%,rgba(0,0,0,.6) 65%,transparent 100%)!important}
+
+/* біля підписів — пастельні анімовані об'єкти (сердечко, сонечко, листочок), що випромінюють кільця своїх кольорів, як телефон на банері (20.11) */
+svg.po{display:block;overflow:visible;flex:none}
+.eyb-dark svg.po > circle:first-of-type{opacity:0}
+.capv-em svg.po{width:100%;height:100%}
+.eyb svg.po{width:60px;height:60px}
+@container (max-width:720px){.eyb svg.po{width:50px;height:50px}}
+.capv-em{filter:none}
+svg.po .po-r{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:poWave 3.6s ease-out infinite}
+svg.po .po-r:nth-of-type(3){animation-delay:.45s}
+svg.po .po-r:nth-of-type(4){animation-delay:.9s}
+svg.po-sun .po-r{animation-name:poWaveSun;animation-duration:4.2s}
+@keyframes poWaveSun{0%{transform:scale(1);opacity:.9;stroke:var(--bg)}45%{stroke:var(--c);opacity:.8}100%{transform:scale(1.65);opacity:0;stroke:var(--c)}}
+svg.po-leaf .po-r{animation-duration:4.8s}
+@keyframes poWave{0%{transform:scale(.85);opacity:.9;stroke:var(--bg)}45%{stroke:var(--c);opacity:.8}100%{transform:scale(2.1);opacity:0;stroke:var(--c)}}
+svg.po .po-o{transform-box:fill-box;transform-origin:50% 50%}
+/* серце б'ється в нормальному ритмі — 65 ударів на хвилину (60/65 ≈ 0,923 с на удар, «тук-тук»); на кожен удар — нове кільце */
+svg.po-heart .po-o{animation:poBeat .923s ease-in-out infinite}
+@keyframes poBeat{0%{transform:scale(1)}12%{transform:scale(1.14)}22%{transform:scale(.98)}32%{transform:scale(1.08)}46%,100%{transform:scale(1)}}
+svg.po-heart .po-r{animation-duration:2.769s}
+svg.po-heart .po-r:nth-of-type(3){animation-delay:.923s}
+svg.po-heart .po-r:nth-of-type(4){animation-delay:1.846s}
+svg.po-sun .po-o{animation:poSpin 24s linear infinite}
+@keyframes poSpin{to{transform:rotate(360deg)}}
+svg.po-leaf .po-o{animation:poSway 4.8s ease-in-out infinite}
+@keyframes poSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@media (prefers-reduced-motion: reduce){svg.po .po-o{animation:none}svg.po .po-r{animation:none;opacity:0}}
+
+/* переваги й «не замінює лікаря» — по центру сторінки, під заголовком і емблемою (20.11) */
+.hero-foot{position:relative;isolation:isolate;flex:1 1 100%;display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:6px}
+.hero-foot::before{content:"";position:absolute;inset:-50px -8%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,249,242,.97),rgba(255,249,242,.85) 60%,rgba(255,249,242,0))}
+.site .hero-foot .perks{align-self:center;justify-content:center;margin:0}
+.hero-foot .note{align-self:center;margin:0;max-width:760px}
+@container (max-width:720px){
+  .hero-art{order:3}
+  .hero-foot{order:2;align-items:stretch;gap:22px}
+  .site .hero-foot .perks{align-self:center;align-items:center}
+  .hero-foot .note{align-self:stretch}
+}
+</style>
+</head>
+<body class="mode-laptop">
+
+<!-- Логотип Щоденника: силует «нирка в долонях» -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 19041.16 19854.56"><path fill="currentColor" fill-rule="evenodd" d="M10935.15 22.85c-1855.91,-110.53 -3103.66,142.36 -4181.37,1596.08 -1549.82,2090.6 -3445.79,8089.75 1658.65,10433.8 2496.75,1146.52 3823.41,-1161.15 4062.05,-2363.53 331.6,-1670.74 -1595.7,-2528.69 -1366.51,-2720.21 644.57,-538.63 -132.31,-618.47 133.12,-997.81 437.82,-625.75 667.46,341.94 1372.66,-1225.18 1562.02,-3471.14 -1248.36,-4697.51 -1678.6,-4723.13zm3123.51 8748.690c-66.57,315.89 -70.89,602.54 -94.95,868.27 -94.78,1046.65 -172.79,1713.22 -702.19,1588.78 -488.07,-114.68 -304.31,-652.78 -139.44,-1464.45 60.14,-296.17 50.12,-629.95 71.57,-990.74 52.16,-877.26 -864.59,-1424.19 -1320.19,-1903.12 -380.53,-400.04 65.63,-829.03 579.49,-566.46 592.49,302.76 812.92,480.88 1279.1,1208.42 267.17,416.87 413.22,848.31 326.62,1259.28zm-13946.73 334.77c-395.91,2014.42 371.35,2733.07 556.72,4551.52 87.95,862.7 574.19,871.08 1108.45,1636.53 737.62,1056.87 457.67,584.51 2161.96,1820.92 1303.44,945.6 1159.93,1152.47 1340.97,2615.74 1217.38,14.52 2081.27,45.74 3285.14,-28.38 -270.29,-2588.53 519.93,-3973.01 -543.27,-5303.89 -212.29,-265.74 -480.68,-699.21 -744.78,-799.9 -1450.23,-552.94 -3083.54,-2982.17 -3487.32,-3047.42 -895.86,-144.8 -1135.6,492.25 -876.83,1238.05 83.55,240.72 1075.48,1431.02 1755.13,2029.55 1056.23,930.16 -67.96,1050.97 -335.77,639.55 -185.05,-284.26 -1473.14,-1851.64 -1897.76,-2100 -269.6,-157.7 -282.97,-962.98 -133.32,-1284.98 176.99,-380.74 -709.79,-1017.99 -564.77,-1615.05 38.18,-157.19 27.28,-956.3 159.99,-1893.27 55.66,-392.86 -421.48,-1153.19 -913.8,-907.46 -848.51,321.99 -736.09,1763.4 -870.74,2448.5zm18817.3 104.48c395.89,2014.41 -371.35,2733.08 -556.73,4551.52 -87.96,862.71 -574.19,871.08 -1108.46,1636.53 -737.61,1056.88 -457.65,584.51 -2161.96,1820.93 -1303.43,945.6 -1159.92,1152.46 -1340.96,2615.72 -1217.39,14.53 -2081.28,45.76 -3285.14,-28.36 270.28,-2588.54 -519.94,-3973.01 543.28,-5303.9 212.29,-265.74 480.67,-699.22 744.77,-799.89 1450.24,-552.95 3083.54,-2982.17 3487.33,-3047.43 895.85,-144.79 1135.6,492.26 876.81,1238.05 -83.54,240.73 -1075.46,1431.03 -1755.13,2029.56 -1056.22,930.15 67.97,1050.97 335.78,639.55 185.04,-284.26 1473.14,-1851.64 1897.76,-2100.01 269.61,-157.69 282.97,-962.97 133.33,-1284.98 -177.01,-380.74 709.79,-1017.99 564.76,-1615.05 -38.18,-157.18 -27.28,-956.29 -160,-1893.27 -55.64,-392.85 421.49,-1153.18 913.81,-907.46 848.52,322 736.09,1763.41 870.75,2448.5z"/></symbol>
+</svg>
+
+<div class="emu" role="toolbar" aria-label="Емулятор">
+  <b>Зразок сайту «Трансплант-Супровід»</b>
+  <div class="sw">
+    <button type="button" id="b-lap" aria-pressed="true">Ноутбук</button>
+    <button type="button" id="b-ph" aria-pressed="false">Телефон</button>
+  </div>
+  <span class="hint">Усе натискається. Завантаження, вхід і реєстрація — заглушки.</span>
+</div>
+
+<div class="stage">
+<div class="frame">
+  <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="url">[адреса сайту]</div></div>
+  <div class="scroll" id="scroll">
+  <div class="site">
+
+    <header class="hdr">
+      <div class="wrap">
+        <a href="#holovna" class="logo" data-go="holovna" aria-label="Трансплант-Супровід — на головну">
+          <span class="logo-mark"><svg width="34" height="35" style="color:#FFFFFF" aria-hidden="true"><use href="#logo"/></svg></span>
+          <span class="logo-name"><b>Трансплант-Супровід</b><span class="pair" aria-label="Щоденник і Кабінет лікаря працюють разом"><span class="pp">Щоденник</span><svg class="arr" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span class="pd">Кабінет лікаря</span></span></span>
+        </a>
+        <button type="button" class="menu-btn hint" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+          <svg class="mb-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+          <svg class="mb-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <span class="mb-l mb-open" aria-hidden="true">Меню</span><span class="mb-l mb-close" aria-hidden="true">Закрити</span>
+        </button>
+        <nav class="nav" id="nav" aria-label="Головне меню">
+          <a href="#shchodennyk" data-go="shchodennyk"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/></svg><span><b class="nt">Щоденник</b><small class="nsub">Застосунок на телефон</small></span><svg class="nch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a href="#shchodennyk" data-go="shchodennyk" data-to="yak"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span><b class="nt">Як встановити</b><small class="nsub">Чотири прості кроки</small></span><svg class="nch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a href="#likari" data-go="likari"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg><span><b class="nt">Для лікарів</b><small class="nsub">Вхід у кабінет лікаря</small></span><svg class="nch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a href="#holovna" data-go="holovna" data-to="porady"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M8 8h6M8 12h5"/></svg><span><b class="nt">Поради</b><small class="nsub">Погоджені лікарями</small></span><svg class="nch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a href="#holovna" data-go="holovna" data-to="pro"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.5-3-8-6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 11c0 4-3.5 7-8 10z"/></svg><span><b class="nt">Про нас</b><small class="nsub">Хто ми й контакти</small></span><svg class="nch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a href="#konfidentsiinist" data-go="konfidentsiinist"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b class="nt">Конфіденційність</b><small class="nsub">Хто бачить Ваші дані</small></span><svg class="nch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <div class="nav-extra">
+            <a class="btn btn-main nav-cta" href="#shchodennyk" data-go="shchodennyk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Завантажити Щоденник</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== ГОЛОВНА ===== -->
+    <div class="view" id="v-holovna">
+      <section class="banner" aria-label="Щоденник на телефоні">
+        <div class="wrap banner-in">
+          <div class="banner-text">
+            <span class="eyb eyb-dark"><svg class="po po-sun po-sm" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="poBlur-sun" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4"/></filter></defs><circle cx="50" cy="50" r="30" fill="#FFFFFF" opacity=".55"/><circle class="po-r" cx="50" cy="50" r="34" fill="none" stroke="#FFD166" stroke-width="8" filter="url(#poBlur-sun)" style="--c:#FFD166;--bg:#2A5BA8"/><circle class="po-r" cx="50" cy="50" r="34" fill="none" stroke="#FFE29A" stroke-width="8" filter="url(#poBlur-sun)" style="--c:#FFE29A;--bg:#2A5BA8"/><circle class="po-r" cx="50" cy="50" r="34" fill="none" stroke="#FFF1C9" stroke-width="8" filter="url(#poBlur-sun)" style="--c:#FFF1C9;--bg:#2A5BA8"/><g class="po-o"><g transform="translate(50 50) scale(1.35) translate(-50 -50)"><g stroke="#F5B83D" stroke-width="4" stroke-linecap="round"><path d="M50 33 V26" transform="rotate(0 50 50)"/><path d="M50 33 V26" transform="rotate(45 50 50)"/><path d="M50 33 V26" transform="rotate(90 50 50)"/><path d="M50 33 V26" transform="rotate(135 50 50)"/><path d="M50 33 V26" transform="rotate(180 50 50)"/><path d="M50 33 V26" transform="rotate(225 50 50)"/><path d="M50 33 V26" transform="rotate(270 50 50)"/><path d="M50 33 V26" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="12" fill="#FFD166"/><circle cx="46" cy="46" r="4" fill="#FFFFFF" opacity=".55"/></g></g></svg><span>Щоденник на телефоні</span></span>
+            <h2>Усе важливе після пересадки — <em>завжди під рукою</em></h2>
+            <p>Нагадування, запаси ліків, регулярні показники, історія аналізів, ШКФ і звіт для лікаря. Усе в одному місці — у Вашому телефоні.</p>
+          </div>
+          <div class="banner-art">
+<svg viewBox="0 0 640 420" role="img" aria-label="Телефон із нагадуванням про ліки та картки: запаси ліків, регулярні показники, день аналізу, ШКФ у динаміці, історія аналізів, звіт для лікаря" font-family="Onest, sans-serif">
+<defs><filter id="bsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#002A66" flood-opacity=".30"/></filter></defs>
+<circle cx="320" cy="210" r="190" fill="#FFFFFF" opacity=".07"/>
+<circle cx="320" cy="210" r="135" fill="#FFFFFF" opacity=".07"/>
+<g class="ph-vib"><g filter="url(#bsh)"><rect x="228" y="16" width="184" height="388" rx="30" fill="#0A2E6E"/><rect x="238" y="28" width="164" height="364" rx="22" fill="#FFF8F0"/></g>
+<rect x="296" y="36" width="48" height="6" rx="3" fill="#D9CFC4"/>
+<g stroke="#FFD166" stroke-width="4" stroke-linecap="round" fill="none"><path d="M264 86a22 22 0 0 0 0 28"/><path d="M254 79a32 32 0 0 0 0 42"/><path d="M376 86a22 22 0 0 1 0 28"/><path d="M386 79a32 32 0 0 1 0 42"/></g>
+<text x="320" y="112" text-anchor="middle" font-size="33" font-weight="800" fill="#014CB4">10:00</text>
+<text x="320" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#2B4C86">Час прийняти ліки</text>
+<g transform="rotate(-18 320 182)"><rect x="288" y="168" width="64" height="28" rx="14" fill="#FFD166"/><path d="M320 168h18a14 14 0 0 1 0 28h-18z" fill="#F28C6B"/></g>
+<text x="320" y="236" text-anchor="middle" font-size="17" font-weight="800" fill="#0A2E6E">Такролімус</text>
+<text x="320" y="256" text-anchor="middle" font-size="12.5" font-weight="600" fill="#2B4C86">за Вашим призначенням</text>
+<rect x="254" y="296" width="132" height="42" rx="21" fill="#12876B"/>
+<text x="320" y="322" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">Прийнято</text>
+<text x="320" y="364" text-anchor="middle" font-size="12" font-weight="700" fill="#2B4C86">Прийму пізніше</text></g>
+<!-- запаси -->
+<g filter="url(#bsh)"><rect x="14" y="36" width="200" height="84" rx="20" fill="#FFFFFF"/></g>
+<circle cx="50" cy="78" r="20" fill="#FFEADB"/>
+<g stroke="#A3461F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="40" y="72" width="20" height="15" rx="2"/><path d="M44 72v-4h12v4"/></g>
+<text x="80" y="73" font-size="14" font-weight="800" fill="#0A2E6E">Запаси ліків</text>
+<text x="80" y="94" font-size="12" font-weight="700" fill="#A3461F">Час поповнити</text>
+<!-- регулярні показники -->
+<g filter="url(#bsh)"><rect x="14" y="140" width="200" height="104" rx="20" fill="#FFFFFF"/></g>
+<circle cx="50" cy="180" r="20" fill="#E0F4EA"/>
+<g stroke="#1E6B47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 191c-6-4-11-8-11-13a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 5-5 9-11 13z"/><path d="M42 180h4l2-3 3 6 2-3h5"/></g>
+<text x="80" y="175" font-size="13.5" font-weight="800" fill="#0A2E6E">Регулярні</text>
+<text x="80" y="192" font-size="13.5" font-weight="800" fill="#0A2E6E">показники</text>
+<text x="30" y="226" font-size="11.5" font-weight="700" fill="#1E6B47">тиск · пульс · вага · рідина</text>
+<!-- день аналізу -->
+<g filter="url(#bsh)"><rect x="14" y="264" width="200" height="92" rx="20" fill="#FFFFFF"/></g>
+<circle cx="50" cy="310" r="20" fill="#E6F0FF"/>
+<g stroke="#014CB4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M46 296h8M47 296v8l-6 11a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-11v-8"/></g>
+<text x="80" y="302" font-size="13" font-weight="800" fill="#0A2E6E">День аналізу</text>
+<text x="80" y="320" font-size="11.5" font-weight="700" fill="#2B4C86">ліки — після</text>
+<text x="80" y="336" font-size="11.5" font-weight="700" fill="#2B4C86">забору крові</text>
+<!-- ШКФ -->
+<g filter="url(#bsh)"><rect x="426" y="20" width="200" height="140" rx="20" fill="#FFFFFF"/></g>
+<text x="446" y="50" font-size="14" font-weight="800" fill="#0A2E6E">ШКФ — у динаміці</text>
+<path d="M446 140h160" stroke="#F0E4D6" stroke-width="2"/>
+<path d="M446 112h160M446 84h160" stroke="#F0E4D6" stroke-width="1.5" stroke-dasharray="3 5"/>
+<path d="M450 128 C 470 120, 482 112, 498 108 S 530 96, 548 92 S 580 76, 600 72 V140 H450Z" fill="#DDF3E8"/>
+<path d="M450 128 C 470 120, 482 112, 498 108 S 530 96, 548 92 S 580 76, 600 72" stroke="#12876B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<g fill="#FFFFFF" stroke="#12876B" stroke-width="3"><circle cx="450" cy="128" r="5"/><circle cx="498" cy="108" r="5"/><circle cx="548" cy="92" r="5"/><circle cx="600" cy="72" r="6" fill="#12876B"/></g>
+<!-- історія аналізів -->
+<g filter="url(#bsh)"><rect x="426" y="180" width="200" height="104" rx="20" fill="#FFFFFF"/></g>
+<text x="446" y="208" font-size="14" font-weight="800" fill="#0A2E6E">Історія аналізів</text>
+<g font-size="11" font-weight="700" fill="#2B4C86"><text x="446" y="232">12.11</text><text x="446" y="250">15.10</text><text x="446" y="268">17.09</text></g>
+<g fill="#E6F0FF"><rect x="490" y="223" width="116" height="12" rx="6"/><rect x="490" y="241" width="116" height="12" rx="6"/><rect x="490" y="259" width="116" height="12" rx="6"/></g>
+<g fill="#014CB4"><rect x="490" y="223" width="84" height="12" rx="6"/><rect x="490" y="241" width="96" height="12" rx="6" opacity=".7"/><rect x="490" y="259" width="70" height="12" rx="6" opacity=".45"/></g>
+<!-- звіт -->
+<g filter="url(#bsh)"><rect x="426" y="304" width="200" height="84" rx="20" fill="#FFFFFF"/></g>
+<circle cx="462" cy="346" r="20" fill="#FFEADB"/>
+<g stroke="#A3461F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M465 334h-10a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-16z"/><path d="M465 334v6h6M457 348h8M457 353h5"/></g>
+<text x="492" y="342" font-size="14" font-weight="800" fill="#0A2E6E">Звіт для лікаря</text>
+<text x="492" y="362" font-size="12" font-weight="700" fill="#2B4C86">файл PDF</text>
+<!-- сердечко й листочок -->
+<path d="M604 396c-4-6-13-4-13 3 0 6 7 10 13 14 6-4 13-8 13-14 0-7-9-9-13-3z" fill="#F28C6B"/>
+<path d="M150 392c6-18 22-25 36-21-4 16-20 27-36 21z" fill="#7FC8A9"/>
+<g class="ph-waves" aria-hidden="true"><circle cx="320" cy="210" r="120" fill="none" stroke="#FFFFFF" stroke-width="7"/><circle cx="320" cy="210" r="120" fill="none" stroke="#BFD8FF" stroke-width="7"/><circle cx="320" cy="210" r="120" fill="none" stroke="#E6F0FF" stroke-width="7"/></g></svg>
+          </div>
+        </div>
+      </section>
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-text">
+            <div class="capv"><span class="capv-em"><svg class="po po-heart po-big" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="poBlur-heart" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4"/></filter></defs><circle cx="50" cy="50" r="30" fill="#FFFFFF" opacity=".55"/><circle class="po-r" cx="50" cy="50" r="24" fill="none" stroke="#F6B8A0" stroke-width="8" filter="url(#poBlur-heart)" style="--c:#F6B8A0;--bg:#FFF3E6"/><circle class="po-r" cx="50" cy="50" r="24" fill="none" stroke="#FFD9C7" stroke-width="8" filter="url(#poBlur-heart)" style="--c:#FFD9C7;--bg:#FFF3E6"/><circle class="po-r" cx="50" cy="50" r="24" fill="none" stroke="#FFE9DF" stroke-width="8" filter="url(#poBlur-heart)" style="--c:#FFE9DF;--bg:#FFF3E6"/><g class="po-o"><path transform="translate(50 52) scale(2.1) translate(-13 -12)" d="M13 4c-3-5-12-4-12 3 0 6 7 10 12 14 5-4 12-8 12-14 0-7-9-8-12-3z" fill="#F28C6B"/><path transform="translate(50 52) scale(2.1) translate(-13 -12)" d="M6.5 6.5c1-1.6 3-2 4.2-1" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".7"/></g></svg></span><span class="capv-t"><span class="capv-a">Створено для комфортного життя після пересадки</span><span class="capv-b">людиною після <span class="nw">пересадки<svg class="smv" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><defs><filter id="crayonF" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G" result="d"/><feComposite in="d" in2="n" operator="in" result="g"/><feMerge><feMergeNode in="d"/><feMergeNode in="g"/></feMerge></filter></defs><g filter="url(#crayonF)" fill="none" stroke="#9CCB3B" stroke-linecap="round" stroke-linejoin="round"><path d="M21 19.5c.8-.6 2.2-.4 2.4.8.3 1.3-1 2.4-2.2 2-1.1-.4-1.2-1.9-.2-2.8" stroke-width="6.4"/><path d="M21.6 36.8c.9-.5 2.2-.2 2.3 1 .2 1.2-1.1 2.2-2.2 1.8-1-.4-1-1.9-.1-2.8" stroke-width="6.4"/><path d="M36 10.5c8.6 5.4 12.4 14.6 10.8 23.6-1.4 7.8-6.4 14-13.6 18.2" stroke-width="7"/><path d="M37.4 12.2c7.4 5.4 10.6 13.4 9.2 21.4-1.2 7-5.6 12.8-12 16.8" stroke="#C6E87E" stroke-width="2" stroke-dasharray="5 4" opacity=".75"/></g></svg></span></span></span></div>
+            <h1><span style="color:#12876B">Ліки вчасно.</span> <em>Лікар на зв’язку.</em></h1>
+            <p class="lead">Щоденник на телефоні гучно нагадує про кожен прийом ліків, рахує запаси таблеток і сповіщає, коли їх треба поповнити, зберігає аналізи, тиск, вагу та інші показники, сам рахує ШКФ і готує звіт для лікаря. Після запиту на супровід лікар може бачити ці записи й відповідати на Ваші питання.</p>
+            
+          </div>
+          <div class="hero-art">
+            <svg width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Логотип Щоденника — нирка в долонях">
+              <circle cx="150" cy="150" r="146" fill="#FFFFFF" opacity=".7"/>
+              <circle cx="150" cy="150" r="122" fill="#FFF3D1"/>
+              <circle cx="150" cy="150" r="96" fill="#014CB4"/>
+              <svg x="96" y="94" width="108" height="113" style="color:#FFFFFF"><use href="#logo"/></svg>
+              <!-- сердечко -->
+              <path d="M246 62c-6-9-20-6-20 5 0 9 11 15 20 22 9-7 20-13 20-22 0-11-14-14-20-5z" fill="#F28C6B"/>
+              <!-- листочок -->
+              <path d="M44 214c8-26 32-36 52-30-6 22-28 38-52 30z" fill="#7FC8A9"/><path d="M48 212c14-8 28-16 44-26" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <!-- сонечко -->
+              <circle cx="60" cy="70" r="13" fill="#FFD166"/>
+              <g stroke="#FFD166" stroke-width="4" stroke-linecap="round"><path d="M60 44v-8M60 104v-8M34 70h-8M94 70h-8M42 52l-6-6M84 94l-6-6M42 88l-6 6M84 46l-6 6"/></g>
+            </svg>
+          </div>
+        <div class="hero-foot"><ul class="perks">
+              <li><span class="pk-ic pk-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Безкоштовно</li>
+              <li><span class="pk-ic pk-3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8"/><path d="M19 12.9a10 10 0 0 0-2-1.4"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M22 8.8A15 15 0 0 0 11 5"/><path d="M3 3l18 18"/></svg></span>Може працювати без інтернету</li>
+              <li><span class="pk-ic pk-2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9l6 6M21 9l-6 6"/></svg></span>Без реклами</li>
+            </ul><p class="note"><span class="note-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5h.01"/></svg></span><span>Щоденник нагадує й зберігає записи, але не замінює лікаря і нічого не призначає сам. <b>Дози змінює лише лікар.</b></span></p></div>
+        </div>
+        <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70, 480 0, 720 24 S 1200 64, 1440 20 V60 H0Z" fill="#FFF8F0"/></svg>
+      </section>
+
+      <section class="wrap doors" aria-label="Оберіть, хто ви" style="padding-top:8px;padding-bottom:60px">
+        <div class="card col door pat">
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="door-ic" style="background:var(--sun-soft)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7A4B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/><path d="M12 13.5c-1.8-1.2-3-2.2-3-3.5a1.5 1.5 0 0 1 3-.5 1.5 1.5 0 0 1 3 .5c0 1.3-1.2 2.3-3 3.5z"/></svg></span>
+            <h2 style="color:#D2620A">Я пацієнт</h2>
+          </div>
+          <p class="lead">Щоденник — застосунок для телефона Android. Нагадає про кожен прийом ліків, збереже аналізи й покаже, як змінюється рівень такролімусу.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:auto">
+            <a class="btn btn-main" href="#shchodennyk" data-go="shchodennyk">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Завантажити Щоденник</a>
+            <a class="btn btn-sec" href="#shchodennyk" data-go="shchodennyk" data-to="yak">Як встановити</a>
+          </div>
+          <p class="small" style="margin:0">Файл близько 70 МБ — бажано через Wi-Fi.</p>
+        </div>
+        <div class="bridge" aria-hidden="true"><span class="bridge-in">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+        </span></div>
+        <div class="card col door doc">
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="door-ic" style="background:var(--mint)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1E6B47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></span>
+            <h2 style="color:#12876B">Я лікар</h2>
+          </div>
+          <p class="lead">Кабінет лікаря — вебсторінка, нічого встановлювати не треба. Пацієнти на супроводі, свіжі аналізи, повідомлення й призначення — в одному місці.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:auto">
+            <a class="btn btn-main" href="#likari" data-go="likari" data-to="vhid">Увійти в кабінет</a>
+            <a class="btn btn-sec" href="#likari" data-go="likari">Як почати роботу</a>
+          </div>
+          <p class="small" style="margin:0">Перша реєстрація — з робочим електронним підписом.</p>
+        </div>
+      </section>
+
+      <section class="wrap" id="vmiie" style="padding-top:56px;padding-bottom:56px">
+        <span class="eyb eyb-c"><svg class="po po-leaf po-sm" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="poBlur-leaf" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4"/></filter></defs><circle cx="50" cy="50" r="30" fill="#FFFFFF" opacity=".55"/><circle class="po-r" cx="50" cy="50" r="24" fill="none" stroke="#9ED8BD" stroke-width="8" filter="url(#poBlur-leaf)" style="--c:#9ED8BD;--bg:#BCC6F2"/><circle class="po-r" cx="50" cy="50" r="24" fill="none" stroke="#C6EEDB" stroke-width="8" filter="url(#poBlur-leaf)" style="--c:#C6EEDB;--bg:#BCC6F2"/><circle class="po-r" cx="50" cy="50" r="24" fill="none" stroke="#E0F6EB" stroke-width="8" filter="url(#poBlur-leaf)" style="--c:#E0F6EB;--bg:#BCC6F2"/><g class="po-o"><g transform="translate(50 50) scale(1.45) rotate(-20)"><path d="M-18 6c6-18 22-24 36-18-4 16-20 26-36 18z" fill="#7FC8A9"/><path d="M-15 5c10-6 20-11 30-17" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></g></svg><span>Після пересадки нирки</span></span>
+        <h2 class="sec" style="font-size:36px;margin-bottom:6px">Що вміє Щоденник</h2>
+        <p class="lead" style="margin-bottom:28px">Не просто нагадування про таблетки. Щоденник враховує те, що важливо саме після пересадки нирки.</p>
+        <div class="feats">
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--sun-soft)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7A4B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2"/><path d="M5 4 2 7M19 4l3 3"/></svg></span><h3>Гучний будильник, а не тихе сповіщення</h3></div><p>Дзвонить на весь екран навіть на заблокованому телефоні й після перезавантаження. Не відповіли — нагадає ще раз. На екрані — назва ліків і доза.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--sky)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#014CB4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h3l2-2 3 3"/></svg></span><h3>Схеми прийому наперед</h3></div><p>Препарат, доза, час — і періоди: наприклад, Медрол із поступовим зниженням дози. У потрібний день Щоденник сам нагадає вже про нову дозу.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--peach)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A3461F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="10" height="6" rx="3"/><rect x="13" y="5" width="8" height="5" rx="2.5"/><circle cx="17" cy="17" r="3"/></svg></span><h3>Доза з таблеток різного дозування</h3></div><p>Якщо дозу такролімусу складають кілька таблеток різного дозування, Щоденник показує, скільки яких взяти, і списує їх із запасів.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--mint)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E6B47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M11 8v6M8 11h6"/></svg></span><h3>Довідник препаратів</h3></div><p>Готовий перелік ліків, які приймають після пересадки. Немає потрібного — додайте свій препарат.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--peach)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A3461F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V4h8v3"/><path d="M12 11v5M9.5 13.5h5"/></svg></span><h3>Запаси ліків</h3></div><p>Рахує таблетки — і в усіх пачках, і у відкритій. Сповіщає, коли запас треба поповнити, щоб ліки не закінчилися зненацька.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--mint)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E6B47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><h3>Чесний журнал прийомів</h3></div><p>«Прийнято» — одним натисканням. Вчасно, із запізненням, відкладено, пропущено — видно кожен прийом за будь-який день.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--sky)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#014CB4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><h3>День аналізу на такролімус</h3></div><p>Позначте «Сьогодні здаю кров на такролімус» — і Щоденник нагадає прийняти ліки після забору крові, а не до нього. Так рівень у аналізі буде правильним.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--sky)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#014CB4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><h3>Аналізи в одному місці</h3></div><p>Такролімус, креатинін, загальний аналіз крові, біохімія, аналіз сечі та інші — з датами. Більше не треба шукати старі бланки.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--mint)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E6B47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4c-3 0-6 2.5-6 7 0 3 1.5 5 3 6.5S12 21 14.5 20c3-1 4.5-5 4.5-9 0-4-2-7-5-7z"/><path d="M11 10c1.5 0 2.5 1 2.5 2.5"/></svg></span><h3>ШКФ рахується сама</h3></div><p>З Вашого креатиніну Щоденник розраховує ШКФ — показник того, як працює пересаджена нирка, — і показує його в динаміці.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--sun-soft)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7A4B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h3>Графіки динаміки</h3></div><p>Будь-який показник за обраний період; кілька показників — на одному графіку. Видно, як змінюються аналізи, тиск і вага з часом.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--peach)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A3461F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><h3>Звіт для лікаря</h3></div><p>Ліки, прийоми, аналізи й графіки за обраний період — одним файлом PDF. Надішліть лікарю або роздрукуйте до прийому.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--mint)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E6B47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.5-3-8-6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 11c0 4-3.5 7-8 10z"/><path d="M7 12h3l1.5-2.5 2 4.5 1.5-2H17"/></svg></span><h3>Тиск, вага, рідина</h3></div><p>Тиск, пульс, вага, температура, випита рідина й діурез — запис за кілька секунд.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--sky)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#014CB4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg></span><h3>Ваші записи — у безпеці</h3></div><p>Усе зберігається на Вашому телефоні. Резервна копія — у файл, який Ви зберігаєте де зручно, а за бажанням — ще й у хмару. Новий телефон — записи переносяться з копії.</p></div>
+          <div class="feat"><span class="badge" style="color:#7A4B00;background:#FFF3D1">незабаром</span><div class="feat-top"><span class="tile-ic" style="background:var(--peach)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A3461F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></span><h3>Зв’язок із лікарем</h3></div><p>Якщо лікар взяв Вас на супровід, його повідомлення й нові призначення з’являються в Щоденнику автоматично. Нове призначення чекає, доки Ви його застосуєте, — лише тоді автоматично змінюються Ваші ліки й нагадування.</p></div>
+          <div class="feat"><div class="feat-top"><span class="tile-ic" style="background:var(--sun-soft)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7A4B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/><path d="M9 10.5l2 2 4-4"/></svg></span><h3>Перевірка телефона</h3></div><p>Щоб зберегти батарею, телефон може «приспати» застосунок — і нагадування не спрацює. Щоденник перевіряє потрібні налаштування й відкриває кожне одним натисканням. Зазвичай достатньо зробити це один раз.</p></div>
+        </div>
+      </section>
+
+      <section class="how">
+        <div class="wrap" style="padding-top:56px;padding-bottom:56px">
+          <h2 class="sec" style="font-size:36px;margin-bottom:6px">Як це працює</h2>
+          <p class="lead" style="margin-bottom:30px">Три прості кроки. Усе інше Щоденник підкаже сам.</p>
+          <ol class="grid" style="list-style:none;margin:0;padding:0;gap:28px">
+            <li class="col" style="gap:10px"><span class="num n1">1</span><strong style="font-size:22px;font-weight:800">Ви ведете Щоденник</strong><span class="muted">Ліки, аналізи, тиск, вага та інші показники — на Вашому телефоні. Щоденник може працювати без акаунта й без інтернету.</span></li>
+            <li class="col" style="gap:10px"><span class="num n2">2</span><strong style="font-size:22px;font-weight:800">Ви можете попросити лікаря про супровід</strong><span class="muted">Запит надсилається прямо зі Щоденника. Лікар сам вирішує, чи прийняти його.</span></li>
+            <li class="col" style="gap:10px"><span class="num n3">3</span><strong style="font-size:22px;font-weight:800">Лікар на зв’язку</strong><span class="muted">Після підтвердження лікар бачить Ваші записи й відповідає у свій робочий час. У Щоденнику видно, коли він на зв’язку.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="wrap" style="padding-top:48px" aria-label="Екстрений випадок">
+        <div class="sos">
+          <span style="flex:none;width:60px;height:60px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B23A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+          <div class="col" style="flex:1 1 280px;gap:4px">
+            <strong style="font-size:23px;font-weight:800;color:#8E2C14">Погіршився стан?</strong>
+            <span style="color:#5A2A1E">Щоденник і кабінет — не для екстрених випадків. Не чекайте відповіді в застосунку.</span>
+          </div>
+          <div class="col" style="gap:4px">
+            <strong style="font-size:24px;font-weight:800;color:#8E2C14;line-height:1.25">Зверніться до свого нефролога</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="porady" style="padding-top:56px;padding-bottom:64px">
+        <h2 class="sec" style="font-size:36px;margin-bottom:6px">Поради й матеріали</h2>
+        <p class="lead" style="margin-bottom:28px">Лише те, що написали або погодили лікарі, — з датою й підписом лікаря.</p>
+        <div class="grid" style="gap:20px">
+          <div class="card col tile"><span class="tile-ic" style="background:var(--mint)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E6B47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M8 8h6M8 12h5"/></svg></span><strong style="font-size:21px;font-weight:800">Поради лікарів</strong><span class="small">З’являться, щойно лікарі їх погодять.</span></div>
+          <div class="card col tile"><span class="tile-ic" style="background:var(--peach)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A3461F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z" fill="#A3461F"/></svg></span><strong style="font-size:21px;font-weight:800">Відео</strong><span class="small">Як встановити Щоденник, як записати аналіз, як працює нагадування.</span></div>
+          <div class="card col tile"><span class="tile-ic" style="background:var(--sky)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#014CB4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.5-3-8-6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 11c0 4-3.5 7-8 10z"/></svg></span><strong style="font-size:21px;font-weight:800">Корисні матеріали</strong><span class="small"><span class="ph">[після погодження з лікарями]</span></span></div>
+        </div>
+      </section>
+
+      <footer class="ftr" id="pro">
+        <div class="wrap grid" style="padding-top:48px;padding-bottom:36px;gap:32px">
+          <div class="col" style="gap:12px">
+            <div style="display:flex;align-items:center;gap:12px"><span class="logo-mark" style="box-shadow:none;background:#FFFFFF"><svg width="34" height="35" style="color:#014CB4" aria-hidden="true"><use href="#logo"/></svg></span><span class="col" style="align-items:center;text-align:center"><b style="font:800 20px Onest,sans-serif">Трансплант-Супровід</b><span class="pair" aria-label="Щоденник і Кабінет лікаря працюють разом"><span class="pp">Щоденник</span><svg class="arr" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span class="pd">Кабінет лікаря</span></span></span></div>
+          </div>
+          <div class="col ftr-imp" style="gap:10px"><h3>Важливо</h3><span>Щоденник нагадує й зберігає записи, але не замінює лікаря і нічого не призначає сам. Дози змінює лише лікар.</span><span>Сайт нічого не збирає про відвідувачів.</span><span>Безкоштовно, без реклами.</span></div>
+          <div class="col" style="gap:10px"><h3>Питання</h3><span>Щось не вийшло з Щоденником? Напишіть розробнику:</span><span><a class="nw" href="tel:+380980389143">098 038 91 43</a> · Viber, Telegram, WhatsApp</span><span><a href="mailto:adidunik@ukr.net">adidunik@ukr.net</a></span><span><a href="mailto:adidunik@gmail.com">adidunik@gmail.com</a></span><a href="#konfidentsiinist" data-go="konfidentsiinist">Конфіденційність</a></div>
+        </div>
+        <div class="wrap"><div class="copy">© 2026 Andrii Didunyk. All rights reserved.</div></div>
+      </footer>
+    </div>
+
+    <!-- ===== ЩОДЕННИК ===== -->
+    <div class="view" id="v-shchodennyk">
+      <div class="pg-head"><div class="wrap" style="max-width:920px">
+        <a href="#holovna" data-go="holovna" style="font-size:17px;font-weight:700;text-decoration:none">← На головну</a>
+        <h1 class="pg" style="font-size:46px;line-height:1.15">Завантажити Щоденник</h1>
+        <p class="lead">Встановлення займає кілька хвилин.</p>
+        <p class="note"><span class="note-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5h.01"/></svg></span><span>Щоденник нагадує й зберігає записи, але не замінює лікаря і нічого не призначає сам. <b>Дози змінює лише лікар.</b></span></p>
+      </div></div>
+      <main class="wrap col" style="max-width:920px;padding-top:8px;padding-bottom:64px;gap:48px">
+        <section class="card col" style="padding:32px;gap:20px">
+          <div style="display:flex;flex-wrap:wrap;gap:6px 26px;font-size:17px" class="muted">
+            <span class="do-vypusku">Версія <strong style="color:var(--ink)"><span class="ph">[номер]</span></strong></span>
+            <span class="do-vypusku">від <strong style="color:var(--ink)"><span class="ph">[дата]</span></strong></span>
+            <span class="nw">розмір <strong style="color:var(--ink)">≈ 70 МБ</strong></span>
+            <span class="do-vypusku">Android <strong style="color:var(--ink)"><span class="ph">[мін. версія]</span></strong> і новіший</span>
+          </div>
+          <button type="button" class="btn btn-main big-btn" id="dl" style="min-height:74px;font-size:23px;align-self:flex-start">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Завантажити Щоденник</button>
+          <p id="dl-msg" class="small" role="status" style="margin:-6px 0 0;display:none">Скоро буде доступно.</p>
+          <div style="background:var(--sun-soft);border-radius:20px;padding:20px 24px" class="col">
+            <strong style="font-size:20px;font-weight:800;margin-bottom:6px">Перш ніж почати</strong>
+            <ul style="margin:0;padding-left:22px" class="col">
+              <li>Бажано через Wi-Fi: файл великий.</li>
+              <li>На телефоні має бути вільно щонайменше 250 МБ.</li>
+              <li>Дочекайтесь, поки файл завантажиться повністю.</li>
+            </ul>
+          </div>
+          <details class="small do-vypusku"><summary>Що нового в цій версії</summary><p style="margin:6px 0 0"><span class="ph">[короткий перелік змін простими словами]</span></p></details>
+        </section>
+
+        <section id="yak" class="col" style="gap:18px">
+          <h2 class="sec" style="font-size:38px">Як встановити</h2>
+          <ol style="list-style:none;margin:0;padding:0;gap:14px" class="col">
+            <li class="card step"><span class="num n1">1</span><div class="col" style="gap:6px"><strong style="font-size:22px;font-weight:800">Завантажте файл</strong><span>Натисніть «Завантажити Щоденник». Дочекайтесь, поки завантаження закінчиться.</span></div></li>
+            <li class="card step"><span class="num n2">2</span><div class="col" style="gap:6px"><strong style="font-size:22px;font-weight:800">Відкрийте файл і дайте дозвіл</strong><span>Натисніть на завантажений файл. Якщо телефон спитає про встановлення з невідомих джерел — натисніть «Налаштування» й увімкніть перемикач. Потім натисніть «Назад».</span></div></li>
+            <li class="card step"><span class="num n3">3</span><div class="col" style="gap:6px"><strong style="font-size:22px;font-weight:800">Натисніть «Встановити»</strong><span>Якщо телефон напише, що застосунок заблоковано або небезпечний, — натисніть «Докладніше», потім «Усе одно встановити».</span></div></li>
+            <li class="card step"><span class="num n4">4</span><div class="col" style="gap:6px"><strong style="font-size:22px;font-weight:800">Натисніть «Відкрити»</strong><span>Щоденник сам покаже, що ще треба налаштувати на Вашому телефоні, щоб нагадування дзвонили вчасно.</span></div></li>
+          </ol>
+          <p class="small" style="margin:0">Після встановлення завантажений файл можна видалити — Щоденник від цього не зникне.</p>
+          <div class="warn">
+            <span style="flex:none;width:48px;height:48px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7A4B00" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21c-4.5-3-8-6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 11c0 4-3.5 7-8 10z"/></svg></span>
+            <strong style="font-size:21px;font-weight:800;color:#5A3A00;line-height:1.4">Якщо не вийшло — нічого не видаляйте й напишіть розробнику: <a class="nw" href="tel:+380980389143" style="color:#5A3A00">098 038 91 43</a> (Viber, Telegram, WhatsApp) або на <a href="mailto:adidunik@ukr.net" style="color:#5A3A00">adidunik@ukr.net</a>.</strong>
+          </div>
+        </section>
+
+        <section class="col" style="gap:18px">
+          <h2 class="sec" style="font-size:34px">Якщо не встановилось</h2>
+          <div class="tblbox card">
+            <table>
+              <thead><tr><th scope="col" style="width:42%">Що видно на екрані</th><th scope="col">Що зробити</th></tr></thead>
+              <tbody>
+                <tr><td>Натискаю ще раз — про дозвіл уже не питає, а не встановлюється</td><td>Першого разу натиснули «Не дозволяти». Увімкніть вручну: Налаштування → Програми → Ваш браузер → «Встановлення невідомих програм». На Android 7: Налаштування → Безпека → «Невідомі джерела».</td></tr>
+                <tr><td>«Заблоковано Play Захистом» або «Небезпечна програма»</td><td>«Докладніше» → «Усе одно встановити».</td></tr>
+                <tr><td>«Програму не встановлено» одразу</td><td>Файл не довантажився. Дочекайтесь і натисніть ще раз. Або відкрийте його через «Файли» → «Завантаження».</td></tr>
+                <tr><td>«Помилка синтаксичного аналізу»</td><td>Файл пошкоджений — завантажте ще раз.<span class="do-vypusku"> Якщо Android старіший за <span class="ph">[мін. версія]</span> — на цьому телефоні Щоденник не піде.</span></td></tr>
+                <tr><td>«Недостатньо пам’яті»</td><td>Звільніть місце: старі фото, відео.</td></tr>
+                <tr style="background:var(--sos-soft)"><td><strong>«Програму не встановлено» під час оновлення</strong></td><td><strong>Нічого не видаляйте</strong> — там Ваші записи. Напишіть розробнику.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small" style="margin:0">На телефоні таблицю можна гортати вбік.</p>
+        </section>
+
+        <section class="card col" style="padding:32px;gap:12px;background:var(--mint)">
+          <h2 class="sec" style="font-size:30px">Оновлення</h2>
+          <p style="margin:0">Нова версія ставиться поверх старої — усі Ваші ліки, аналізи й записи лишаються. Перед оновленням нічого не видаляйте.</p>
+          <p class="small do-vypusku" style="margin:0">Контрольна сума файлу (якщо Вас попросять її перевірити): <span class="ph">[SHA-256]</span></p>
+        </section>
+      </main>
+      <footer class="ftr"><div class="wrap" style="padding-top:28px;padding-bottom:28px;font-size:16px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between"><span>Трансплант-Супровід · безкоштовно, без реклами</span><span>Погіршився стан? Зверніться до свого нефролога</span></div><div class="wrap"><div class="copy">© 2026 Andrii Didunyk. All rights reserved.</div></div></footer>
+    </div>
+
+    <!-- ===== ДЛЯ ЛІКАРІВ ===== -->
+    <div class="view" id="v-likari">
+      <div class="pg-head"><div class="wrap">
+        <a href="#holovna" data-go="holovna" style="font-size:17px;font-weight:700;text-decoration:none">← На головну</a>
+        <h1 class="pg" style="font-size:46px;line-height:1.15">Кабінет лікаря</h1>
+        <p class="lead" style="max-width:720px">Вебсторінка для лікарів, які супроводжують пацієнтів після пересадки нирки. Працює в браузері на комп’ютері й на телефоні — встановлювати нічого не треба.</p>
+        <p class="note"><span class="note-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5h.01"/></svg></span><span>Щоденник нагадує й зберігає записи, але не замінює лікаря і нічого не призначає сам. <b>Дози змінює лише лікар.</b></span></p>
+      </div></div>
+      <main class="wrap col" style="padding-top:8px;padding-bottom:64px;gap:40px">
+        <section id="vhid" class="grid">
+          <div class="card col door doc">
+            <h2 style="font-size:28px">Уже працюєте в кабінеті</h2>
+            <p class="muted" style="margin:0">Вхід — через Вашу пошту Google.</p>
+            <button type="button" class="btn btn-main js-stub" style="align-self:flex-start">Увійти в кабінет</button>
+            <p class="small" style="margin:0">Адреса кабінету: <span class="ph">kabinet.[адреса сайту]</span></p>
+          </div>
+          <div class="card col door pat">
+            <h2 style="font-size:28px">Вперше</h2>
+            <p class="muted" style="margin:0">Реєстрація — з Вашим робочим електронним підписом. Заклад і посада беруться з ключа автоматично, без очікування підтвердження.</p>
+            <button type="button" class="btn btn-sec js-stub" style="align-self:flex-start">Зареєструватися з електронним підписом</button>
+            <p class="small" style="margin:0">Знадобиться: файл ключа або токен, пароль до нього, пошта Google.</p>
+          </div>
+        </section>
+        <p id="stub-msg" class="card" role="status" style="margin:-16px 0 0;display:none;padding:18px 22px;border-left:6px solid #6FA0EE!important;font-size:18px;line-height:1.55">Кабінет лікаря зараз працює в тестовому режимі. Якщо Ви лікар і хочете долучитися — напишіть розробнику: <a class="nw" href="tel:+380980389143">098 038 91 43</a> (Viber, Telegram, WhatsApp) або <a href="mailto:adidunik@gmail.com">adidunik@gmail.com</a>.</p>
+
+        <section class="col" style="gap:18px">
+          <h2 class="sec" style="font-size:34px">Як пацієнт потрапляє до Вас</h2>
+          <div class="grid" style="gap:20px">
+            <div class="card col tile"><span class="num n1">1</span><strong style="font-size:20px;font-weight:800">Пацієнт обирає Вас сам</strong><span class="muted">Запит на супровід надсилається лише зі Щоденника на телефоні пацієнта.</span></div>
+            <div class="card col tile"><span class="num n2">2</span><strong style="font-size:20px;font-weight:800">Ви підтверджуєте</strong><span class="muted">Поки Ви не підтвердили запит, записів пацієнта Ви не бачите.</span></div>
+            <div class="card col tile"><span class="num n3">3</span><strong style="font-size:20px;font-weight:800">Супровід — у Ваш робочий час</strong><span class="muted">Ви задаєте дні й години, відпустку чи вихідний. Пацієнт бачить, коли Ви на зв’язку, і може писати будь-коли — повідомлення чекає.</span></div>
+          </div>
+        </section>
+
+        <section class="card grid" style="padding:34px;gap:30px">
+          <div class="col" style="gap:10px"><h2 style="font-size:26px">Що є в кабінеті</h2>
+            <ul class="muted col" style="margin:0;padding-left:22px;gap:6px"><li>Пацієнти на супроводі — хто потребує уваги в першу чергу.</li><li>Свіжі аналізи без Вашого рішення: такролімус, ШКФ, ЗАК, біохімія та інші.</li><li>Графіки показників у динаміці.</li><li>Акуратність прийомів ліків за 7, 14, 30 днів.</li><li>Повідомлення й призначення пацієнтам.</li></ul></div>
+          <div class="col" style="gap:10px"><h2 style="font-size:26px">Чого кабінет не робить</h2>
+            <ul class="muted col" style="margin:0;padding-left:22px;gap:6px"><li>Нічого не радить і доз не підбирає — рішення лише Ваше.</li><li>Не змінює схему пацієнта сам: призначення з’являється в Щоденнику пацієнта й чекає, доки пацієнт його застосує.</li><li>Не замінює екстрений зв’язок.</li></ul></div>
+        </section>
+
+        <section class="col" style="background:var(--sky);border-radius:28px;padding:30px 34px;gap:10px">
+          <h2 style="font-size:26px">Безпека на робочому комп’ютері</h2>
+          <ul class="col" style="margin:0;padding-left:22px;gap:6px"><li>На спільному комп’ютері не ставте галочку «Це мій особистий пристрій» — тоді вхід зникне, щойно закриєте браузер.</li><li>Після 30 хвилин без дій кабінет виходить сам. За 2 хвилини до того спитає: «Ви ще тут?»</li><li>Радимо ввімкнути двоетапну перевірку в акаунті Google — <a href="#likari" data-go="likari" data-to="dvoetapna">як це зробити</a>.</li></ul>
+        </section>
+
+        <section id="dvoetapna" class="card col" style="padding:34px;gap:18px">
+          <h2 class="sec" style="font-size:30px">Як увімкнути двоетапну перевірку Google</h2>
+          <p class="muted" style="margin:0">Це другий замок на Вашій пошті Google, а отже — і на кабінеті. <strong style="color:var(--ink)">Перший етап</strong> — пароль, як завжди. <strong style="color:var(--ink)">Другий етап</strong> — підтвердження з Вашого телефона. Навіть якщо хтось дізнається пароль, без Вашого телефона він не ввійде.</p>
+          <p class="small" style="margin:0">Знадобиться: комп’ютер або телефон, де Ви ввійшли в пошту Google, і Ваш мобільний телефон поруч. Займає 5–10 хвилин.</p>
+          <ol style="list-style:none;margin:0;padding:0;gap:12px" class="col">
+            <li class="step" style="background:var(--cream)"><span class="num n1">1</span><div class="col" style="gap:4px"><strong style="font-size:20px;font-weight:800">Відкрийте налаштування акаунта</strong><span>Перейдіть на <span class="nw">myaccount.google.com</span> і за потреби ввійдіть у ту пошту, з якою працюєте в кабінеті.</span></div></li>
+            <li class="step" style="background:var(--cream)"><span class="num n2">2</span><div class="col" style="gap:4px"><strong style="font-size:20px;font-weight:800">Розділ «Безпека»</strong><span>На комп’ютері — у меню ліворуч, на телефоні — у вкладках угорі.</span></div></li>
+            <li class="step" style="background:var(--cream)"><span class="num n3">3</span><div class="col" style="gap:4px"><strong style="font-size:20px;font-weight:800">«Двоетапна перевірка»</strong><span>Знайдіть розділ про те, як Ви входите в Google, натисніть «Двоетапна перевірка», а потім «Увімкнути».</span></div></li>
+            <li class="step" style="background:var(--cream)"><span class="num n4">4</span><div class="col" style="gap:4px"><strong style="font-size:20px;font-weight:800">Підтвердьте номер телефона</strong><span>Google попросить номер мобільного й надішле на нього код в SMS. Введіть код і завершіть кроки на екрані.</span></div></li>
+            <li class="step" style="background:var(--cream)"><span class="num n1">5</span><div class="col" style="gap:4px"><strong style="font-size:20px;font-weight:800">Зручніший спосіб — запит на телефоні</strong><span>Якщо на Вашому телефоні є пошта Google, під час входу на ньому з’являтиметься питання «Це Ви входите?» — достатньо натиснути «Так». Google радить саме цей спосіб: він простіший за код і краще захищає від підробки SIM-картки.</span></div></li>
+            <li class="step" style="background:var(--cream)"><span class="num n2">6</span><div class="col" style="gap:4px"><strong style="font-size:20px;font-weight:800">Збережіть резервні коди</strong><span>Там само, у «Двоетапній перевірці», відкрийте «Резервні коди», роздрукуйте або перепишіть їх і зберігайте окремо від телефона. Вони знадобляться, якщо телефон загубиться.</span></div></li>
+          </ol>
+          <div class="warn" style="background:var(--sos-soft);border-color:#E5917A">
+            <span style="flex:none;width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8E2C14" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg></span>
+            <strong style="font-size:19px;font-weight:800;line-height:1.45;color:#5A1C0D">Нікому не повідомляйте коди з SMS. Ні Google, ні кабінет, ні розробник ніколи не попросять їх по телефону чи в повідомленні.</strong>
+          </div>
+          <p class="small" style="margin:0">Після ввімкнення на своєму комп’ютері підтвердження зазвичай питається один раз, на новому чи чужому — щоразу. Якщо пошта видана закладом і ці кроки не спрацювали, зверніться до того, хто відповідає в закладі за пошту.</p>
+        </section>
+      </main>
+      <footer class="ftr"><div class="wrap" style="padding-top:28px;padding-bottom:28px;font-size:16px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between"><span>Трансплант-Супровід · безкоштовно, без реклами</span><span>Питання щодо кабінету: <a class="nw" href="tel:+380980389143">098 038 91 43</a> (Viber, Telegram, WhatsApp) · <a href="mailto:adidunik@gmail.com">adidunik@gmail.com</a></span></div><div class="wrap"><div class="copy">© 2026 Andrii Didunyk. All rights reserved.</div></div></footer>
+    </div>
+
+    <!-- ===== КОНФІДЕНЦІЙНІСТЬ ===== -->
+    <div class="view" id="v-konfidentsiinist">
+      <div class="pg-head"><div class="wrap" style="max-width:920px">
+        <a href="#holovna" data-go="holovna" style="font-size:17px;font-weight:700;text-decoration:none">← На головну</a>
+        <h1 class="pg" style="font-size:46px;line-height:1.15">Конфіденційність</h1>
+        <p class="note"><span class="note-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5h.01"/></svg></span><span>Щоденник нагадує й зберігає записи, але не замінює лікаря і нічого не призначає сам. <b>Дози змінює лише лікар.</b></span></p>
+      </div></div>
+      <!-- До перегляду юристом і вибору власника — лише позначка «В розробці», без тексту чернетки (рішення 20.11, ТЗ 23.11 п. 2.3).
+           Чернетка: docs/sait-konfidentsiinist-chernetka.html -->
+      <main class="wrap col" style="max-width:920px;padding-top:8px;padding-bottom:64px;gap:36px">
+        <section class="card col v-rozrobtsi" style="padding:30px 32px;gap:14px">
+          <span class="v-rozrobtsi-mitka">В розробці</span>
+          <p style="margin:0">Текст цієї сторінки ще готується. Він з’явиться тут після перегляду юристом.</p>
+          <p style="margin:0">Якщо у Вас є питання про Ваші дані — напишіть розробнику: <a class="nw" href="tel:+380980389143">098 038 91 43</a> (Viber, Telegram, WhatsApp) або <a href="mailto:adidunik@gmail.com">adidunik@gmail.com</a>.</p>
+        </section>
+      </main>
+      <footer class="ftr"><div class="wrap" style="padding-top:28px;padding-bottom:28px;font-size:16px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between"><span>Трансплант-Супровід · безкоштовно, без реклами</span><span>Погіршився стан? Зверніться до свого нефролога</span></div><div class="wrap"><div class="copy">© 2026 Andrii Didunyk. All rights reserved.</div></div></footer>
+    </div>
+
+  </div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  var views=['holovna','shchodennyk','likari','konfidentsiinist'];
+  var urls={holovna:'[адреса сайту]',shchodennyk:'[адреса сайту]/shchodennyk',likari:'[адреса сайту]/likari',konfidentsiinist:'[адреса сайту]/konfidentsiinist'};
+  var scroll=document.getElementById('scroll');
+  var nav=document.getElementById('nav');
+  var menuBtn=document.getElementById('menu-btn');
+
+  function inner(){return getComputedStyle(scroll).overflowY!=='visible';}
+  function toTop(){if(!inner()){window.scrollTo(0,0);return;}scroll.style.scrollBehavior='auto';scroll.scrollTop=0;scroll.style.scrollBehavior='';}
+  function show(v,to){
+    if(views.indexOf(v)<0)v='holovna';
+    views.forEach(function(x){document.getElementById('v-'+x).classList.toggle('on',x===v);});
+    document.getElementById('url').textContent=urls[v];
+    nav.querySelectorAll('a[data-go]:not(.nav-cta)').forEach(function(a){a.classList.toggle('cur',a.getAttribute('data-go')===v&&!a.getAttribute('data-to'));});
+    nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+    toTop();
+    if(to){var el=document.getElementById(to);if(el){setTimeout(function(){var off=document.querySelector('.hdr').offsetHeight+12;if(inner()){scroll.scrollTop=el.offsetTop-off;}else{window.scrollTo(0,el.getBoundingClientRect().top+window.pageYOffset-off);}},30);}}
+  }
+
+  /* Перехід між сторінками — звичайною зміною адреси (#…), щоб кнопка «Назад» у браузері поверталась на попередню сторінку */
+  var pendingTo=null;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-go]');
+    if(!a)return;
+    e.preventDefault();
+    var v=a.getAttribute('data-go'),to=a.getAttribute('data-to');
+    if(location.hash==='#'+v){show(v,to);return;}
+    pendingTo=to;
+    location.hash=v;
+  });
+
+  document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!e.target.closest('#nav')&&!e.target.closest('#menu-btn')){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.focus();}});
+  menuBtn.addEventListener('click',function(){menuBtn.classList.remove('hint');
+    var o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o?'true':'false');
+  });
+
+  /* до першого публічного випуску кнопка нікуди не веде — лише каже «Скоро буде доступно» (рішення 20.11) */
+  document.getElementById('dl').addEventListener('click',function(){document.getElementById('dl-msg').style.display='block';});
+  document.querySelectorAll('.js-stub').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('stub-msg');m.style.display='block';m.scrollIntoView({behavior:'smooth',block:'center'});});});
+
+  /* Панель «Ноутбук / Телефон» — лише в зразку. На опублікованому сайті пам'ять браузера не читається й не записується. */
+  var zrazok=document.documentElement.classList.contains('zrazok');
+  function setMode(m){
+    if(!zrazok)return;
+    document.body.className='mode-'+m;
+    document.getElementById('b-lap').setAttribute('aria-pressed',m==='laptop'?'true':'false');
+    document.getElementById('b-ph').setAttribute('aria-pressed',m==='phone'?'true':'false');
+    try{localStorage.setItem('sait-zrazok-rezhym',m);}catch(_){}
+  }
+  if(zrazok){
+    document.getElementById('b-lap').addEventListener('click',function(){setMode('laptop');});
+    document.getElementById('b-ph').addEventListener('click',function(){setMode('phone');});
+    try{var m=localStorage.getItem('sait-zrazok-rezhym');if(m==='phone'||m==='laptop')setMode(m);}catch(_){}
+  }
+
+  function fromHash(){var h=(location.hash||'').replace('#','');if(h==='telefon'){setMode('phone');h='holovna';}else if(h==='noutbuk'){setMode('laptop');h='holovna';}var to=pendingTo;pendingTo=null;show(views.indexOf(h)>=0?h:'holovna',to);}
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
+
+<script>
+/* хвилі й вібрація працюють лише тоді, коли банер видно — щоб не навантажувати телефон під час гортання */
+(function(){var b=document.querySelector('.banner');if(!b||!('IntersectionObserver' in window))return;new IntersectionObserver(function(es){es.forEach(function(e){b.classList.toggle('paused',!e.isIntersecting)})},{threshold:0}).observe(b)})();
+</script>
+</body>
+</html>
